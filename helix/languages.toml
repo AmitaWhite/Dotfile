@@ -86,6 +86,13 @@ language-servers = ["pyright", "ruff"]
 name = "java"
 language-servers = ["jdtls"]
 
+# markdown 은 dprint. 설정은 전역 dprint/dprint.jsonc (~/.config/dprint 에 링크) — nvim 과 같은 포맷터, 같은 설정.
+# "md" 처럼 확장자만 주면 설정의 포함/제외 규칙과 상관없이 늘 포맷한다
+[[language]]
+name = "markdown"
+formatter = { command = "dprint", args = ["fmt", "--stdin", "md"] }
+auto-format = true
+
 [[language]]
 name = "sql"
 formatter = { command = "sqlfluff", args = ["format", "-", "--dialect", "postgres"] }

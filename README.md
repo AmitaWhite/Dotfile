@@ -36,6 +36,7 @@ ghostty/     config.mac, config.arch
 helix/       config.toml, languages.toml, themes/ (언어 서버는 nvim 의 mason 것을 같이 쓴다)
 fish/        mac/, linux/
 starship/    starship.toml
+dprint/      dprint.jsonc. markdown 포맷 설정 (nvim, helix 공용)
 fastfetch/   config.jsonc (linux)
 linux/       niri, dms, foot, btop, qylock, matugen (linux 전용)
              matugen/templates: DMS 색으로 만드는 btop 테마, ghostty 탭 바, kime 설정
@@ -143,7 +144,8 @@ mason이 자동으로 까는 것은 `stylua`, `shellcheck`, `shfmt`, `lemminx`. 
 - 창 테두리는 `options.lua`의 `vim.opt.winborder` 하나로 정한다. noice와 lazy 창은 이 옵션을 안 따라서 따로 설정했다
 - 다크/라이트: nvim이 터미널 배경색을 보고 `tokyonight-day`나 `tokyonight-night`를 고른다. nvim을 켜둔 채 OS 테마를 바꾸면 터미널 창을 다시 클릭할 때 따라온다(`autocmds.lua`). 터미널도 OS 테마를 따라가게 해둬야 하는데, 리눅스는 DMS가 foot과 ghostty 색을 만들어 주고, 맥 ghostty는 `theme = light:TokyoNight Day,dark:TokyoNight Night`로 해뒀다. 왜 이렇게 했는지는 REFACTOR.md에 있다
 - 색 테마는 tokyonight에 `transparent = true`
-- Markdown: 맞춤법 검사는 영어만 한다(`spelllang = en,cjk`로 한글 제외). markdownlint는 `nvim/.markdownlint-cli2.yaml`에서 줄 길이, 빈 줄, HTML 같은 스타일 규칙을 끄고 쓴다
+- Markdown: 포맷은 dprint가 한다(LazyVim 기본인 prettier 대신). 설정은 `dprint/dprint.jsonc` 하나이고 `~/.config/dprint`에 링크해서 helix도 같은 설정을 쓴다. 저장할 때 dprint 다음에 markdownlint가 돈다
+- 맞춤법 검사는 영어만 한다(`spelllang = en,cjk`로 한글 제외). markdownlint는 `nvim/.markdownlint-cli2.yaml`에서 줄 길이, 빈 줄, HTML 같은 스타일 규칙을 끄고 쓴다
 
 ---
 

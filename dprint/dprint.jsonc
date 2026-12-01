@@ -1,0 +1,20 @@
+// dprint 전역 설정. ~/.config/dprint/dprint.jsonc 로 링크된다 (links.txt).
+// 프로젝트에 자기 dprint.json 이 없을 때 이 설정을 쓴다. nvim(conform)과 helix 가 같이 쓴다.
+// 지금은 markdown 만 맡긴다. 다른 형식은 각 편집기의 기존 포맷터를 그대로 쓴다.
+// 플러그인은 처음 쓸 때 인터넷에서 받아 캐시한다 (맥 ~/Library/Caches/dprint, 리눅스 ~/.cache/dprint).
+{
+  "$schema": "https://dprint.dev/schemas/v0.json",
+  "markdown": {
+    // 줄바꿈은 쓴 그대로 둔다. 한글 문단을 80자에서 자르지 않게
+    "textWrap": "maintain",
+    // 아래는 기본값이지만 markdownlint 규칙(MD004 목록 기호, MD049·MD050 강조 기호)과 맞춰야 해서 적어 둔다
+    "list.unorderedMarker": "dashes",
+    "emphasisKind": "underscores",
+    "strongKind": "asterisks",
+    // 표 구분줄을 "---" 이상으로. 기본값 1 이면 "| - |" 처럼 나온다 (문법상 맞지만 흔한 모양이 아님)
+    "table.minColumnWidth": 3
+  },
+  "plugins": [
+    "https://plugins.dprint.dev/markdown-0.29.1.wasm"
+  ]
+}

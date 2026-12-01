@@ -233,6 +233,27 @@ Phase 9 뒤로 리눅스 쪽에서 바꾼 것. 자세한 사용법은 SETUP, 이
 - 테스트 프로세스를 `pkill -f` 로 정리하다 명령을 실행하던 셸까지 패턴에 걸려 끝난 적이 두 번 있다. pid 를 골라 끊을 것
 - 맥 remote 를 SSH 주소로 안내해 HTTPS 인증이 깨졌다. 이 저장소는 HTTPS 를 쓴다 (`~/.claude/CLAUDE.md`)
 
+## Phase 11 — markdown 포맷터를 dprint 로 (2026-12-01, 맥)
+
+helix 에는 markdown 포맷터가 없었고(`hx --health markdown` 의 formatter 가 None), nvim 은 LazyVim 기본인 prettier 를 썼다.
+두 편집기를 dprint 하나로 맞췄다. 설정은 `dprint/dprint.jsonc` 하나를 `~/.config/dprint/dprint.jsonc` 에 링크해 같이 쓴다.
+
+- [x] mason 에 dprint 추가 (`nvim/lua/plugins/mason.lua`). helix 는 fish 가 PATH 에 넣은 mason bin 에서 찾는다
+- [x] conform: markdown 목록에서 prettier 를 빼고 dprint 를 맨 앞에. markdownlint-cli2 와 markdown-toc 는 그 뒤에 그대로. `.mdx` 는 dprint 가 못 다뤄 prettier 유지
+- [x] helix: `languages.toml` 에 markdown formatter `dprint fmt --stdin md`
+- [x] 설정은 기본값과 같지만 markdownlint 규칙과 맞물리는 값(목록 기호, 강조 기호)을 적어 두고, 표 구분줄이 `| - |` 로 나오지 않게 `table.minColumnWidth: 3`
+- [x] 저장소 문서 일괄 포맷은 따로 커밋 (내용 변경 없음)
+
+확인한 것
+
+- 한글 표 정렬: dprint markdown 은 표 폭을 `UnicodeWidthStr::width` 로 재서 한글을 2칸으로 센다(소스 확인). README 표 5개 모두 줄마다 화면 폭이 같다
+- 안정성: 저장소 마크다운 5개 모두 dprint 를 두 번 돌려도 그대로. dprint 뒤 markdownlint `--fix` 가 더 고치는 곳은 목록 안 코드 블록 앞 빈 줄(MD031) 한 군데였고, dprint 가 그 빈 줄을 지우지 않아 서로 되돌리지 않는다
+- nvim 결과와 helix 결과가 저장소 안팎 파일 모두 같다
+
+사고 기록
+
+- 처음엔 nvim 에서 dprint 가 에러 없이 아무것도 안 바꿨다. dprint 는 전역 설정으로 돌 때 실행한 폴더 밖의 파일은 포맷 대상에서 빼고 입력을 그대로 돌려준다. conform 은 프로젝트 dprint.json 이 없으면 nvim 의 현재 폴더에서 실행해서, 그 밖의 파일이 조용히 안 바뀌었다. 파일이 있는 폴더에서 실행하도록 `cwd` 를 바꿨다 (`conform.lua`). helix 는 확장자만 넘겨서(`--stdin md`) 이 규칙을 타지 않는다
+
 ## 결정 기록 (D)
 
 | # | 주제 | 결정 | 날짜 |

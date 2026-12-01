@@ -134,9 +134,14 @@ LSP 자체는 mason 이 자동 설치하지만, **런타임/툴체인은 시스�
 | node | vtsls, eslint-lsp, biome, prettier, tailwindcss-language-server, json-lsp, yaml-language-server, dockerfile-language-server, docker-compose-language-service, markdownlint-cli2, markdown-toc, pyright, js-debug-adapter |
 | python | ruff, debugpy, sqlfluff |
 | JDK | jdtls, java-debug-adapter, java-test, lemminx |
-| 없음 (정적 바이너리) | clangd, codelldb, lua-language-server, marksman, shellcheck, shfmt, stylua, taplo, hadolint, postgres-language-server, tree-sitter-cli |
+| 없음 (정적 바이너리) | clangd, codelldb, lua-language-server, marksman, shellcheck, shfmt, stylua, taplo, hadolint, postgres-language-server, tree-sitter-cli, dprint |
 
 Go · luarocks · PHP · julia 는 `:checkhealth mason` 이 경고하지만 **현재 패키지엔 불필요**.
+
+dprint(markdown 포맷터)는 실행 파일만 mason 으로 받고, markdown 플러그인은 처음 포맷할 때 인터넷에서 받아 캐시한다
+(맥 `~/Library/Caches/dprint`, 리눅스 `~/.cache/dprint`). 새 머신에서 오프라인이면 첫 포맷이 실패한다.
+설정은 `dprint/dprint.jsonc` 를 `~/.config/dprint/dprint.jsonc` 에 링크한 것이다 (`link.sh`).
+맥은 `~/Library/Application Support/dprint` 폴더가 있으면 그쪽 설정을 먼저 쓰니, 그 폴더를 만들지 말 것.
 
 `tree-sitter-cli` 는 mason 것을 쓴다. `options.lua` 가 시작 시 `~/.local/share/nvim/mason/bin` 을 PATH 앞에 넣어
 mason 이 로드되기 전(대시보드 `:TSUpdate`, `:Lazy sync` build)에도 찾는다.

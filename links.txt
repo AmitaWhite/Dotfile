@@ -12,6 +12,7 @@ all    helix/config.toml                        ~/.config/helix/config.toml
 all    helix/languages.toml                     ~/.config/helix/languages.toml
 all    helix/themes/tokyonight.toml             ~/.config/helix/themes/tokyonight.toml
 all    starship/starship.toml                   ~/.config/starship.toml
+all    dprint/dprint.jsonc                      ~/.config/dprint/dprint.jsonc
 
 # ---- mac ----
 mac    ghostty/config.mac                       ~/.config/ghostty/config
