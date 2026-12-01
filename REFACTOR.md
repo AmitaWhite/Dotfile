@@ -247,7 +247,9 @@ helix 에는 markdown 포맷터가 없었고(`hx --health markdown` 의 formatte
 확인한 것
 
 - 한글 표 정렬: dprint markdown 은 표 폭을 `UnicodeWidthStr::width` 로 재서 한글을 2칸으로 센다(소스 확인). README 표 5개 모두 줄마다 화면 폭이 같다
-- 안정성: 저장소 마크다운 5개 모두 dprint 를 두 번 돌려도 그대로. dprint 뒤 markdownlint `--fix` 가 더 고치는 곳은 목록 안 코드 블록 앞 빈 줄(MD031) 한 군데였고, dprint 가 그 빈 줄을 지우지 않아 서로 되돌리지 않는다
+- 안정성: 저장소 마크다운 5개 모두 dprint 를 두 번 돌려도 그대로이고, dprint 뒤 markdownlint `--fix` 가 더 고치는 것이 없다. 그래서 nvim(dprint + markdownlint)과 helix(dprint) 결과가 같다
+- 내용: 일괄 포맷 전후를 pandoc(GFM)으로 HTML 렌더해 비교했다. 5개 모두 같다
+- markdownlint MD031 은 `list_items: false` 로 바꿨다. `--fix` 가 목록 항목 밑 코드 블록 앞에 빈 줄을 넣으면 목록이 느슨한 목록이 되어 항목마다 문단 간격이 생긴다. 일괄 포맷 때 렌더 비교에서 걸렸다(windows/helix/README.md)
 - nvim 결과와 helix 결과가 저장소 안팎 파일 모두 같다
 
 사고 기록
