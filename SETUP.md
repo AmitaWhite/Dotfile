@@ -24,7 +24,7 @@
 숨김 폴더로 받아지지 않게 clone 대상을 `~/Dotfile` 로 준다. `link.sh` 는 자기 위치(`$0` 의 디렉토리)를 저장소로 보므로
 위치를 옮겨도 동작하고, 옮긴 뒤 `link.sh` 를 다시 돌리면 옛 위치를 가리키던 링크가 `relink` 된다.
 (예전 위치 `~/.dotfiles` 에서 옮길 때: `mv ~/.dotfiles ~/Dotfile && ~/Dotfile/link.sh`.
- GitHub 저장소 이름도 `.dotfile` → `Dotfile` 로 바뀌었다 — 옛 주소는 리다이렉트되지만 `git remote set-url origin https://github.com/AmitaWhite/Dotfile.git` 권장 — 인증은 HTTPS)
+GitHub 저장소 이름도 `.dotfile` → `Dotfile` 로 바뀌었다 — 옛 주소는 리다이렉트되지만 `git remote set-url origin https://github.com/AmitaWhite/Dotfile.git` 권장 — 인증은 HTTPS)
 
 ```bash
 ~/Dotfile/link.sh --dry-run     # 무엇을 할지만 본다
@@ -36,10 +36,10 @@
 
 **모드** (4번째 칸, 생략하면 `link`):
 
-| 모드 | 소유자 | 동작 |
-| --- | --- | --- |
-| `link` | 저장소 | 실제 경로에 심링크를 건다. 저장소가 진실 — 시스템에서 바꾸면 되돌아간다 |
-| `pull` | 도구 | 링크하지 않는다. `--pull` 이면 시스템 → 저장소(스냅샷), `--restore` 면 저장소 → 시스템(1회 복원) |
+| 모드   | 소유자 | 동작                                                                                             |
+| ------ | ------ | ------------------------------------------------------------------------------------------------ |
+| `link` | 저장소 | 실제 경로에 심링크를 건다. 저장소가 진실 — 시스템에서 바꾸면 되돌아간다                          |
+| `pull` | 도구   | 링크하지 않는다. `--pull` 이면 시스템 → 저장소(스냅샷), `--restore` 면 저장소 → 시스템(1회 복원) |
 
 `pull` 은 **고정이 아니라 스냅샷**이다. 평소엔 DMS 설정 화면에서 마음껏 바꾸고, 남겨두고 싶을 때 `--pull` → 커밋.
 저장소엔 마지막으로 찍은 상태가 남고, 포맷 후엔 `--restore` 로 그 상태에서 다시 시작한다. 그 뒤로는 다시 도구가 주인이다.
@@ -72,6 +72,7 @@ DMS **플러그인**(지금은 Wallpaper Carousel)은 lock 파일만으론 안 �
 `outputs.kdl` 은 모니터마다 달라 담지 않는다 — DMS 디스플레이 설정에서 새로 잡는다.
 
 동작 규칙:
+
 - 이미 올바른 링크면 `ok`, 다른 곳을 가리키는 링크면 `relink`(백업 없음 — 링크는 데이터가 아니다)
 - **실파일이 있으면 절대 덮어쓰지 않고** `<파일>.pre-link-<시각>` 으로 옮긴다. 내용 확인 후 지우면 된다
 - 저장소 쪽 파일이 없으면 `SKIP` (매니페스트 오타 방지)
@@ -79,23 +80,24 @@ DMS **플러그인**(지금은 Wallpaper Carousel)은 lock 파일만으론 안 �
 새 앱을 번들에 넣을 때: 파일을 앱 디렉토리에 두고 `links.txt` 에 한 줄 추가 → `link.sh`.
 
 주의:
+
 - `~/.config/nvim` 자체가 `~/Dotfile/nvim` 링크다. lazy.nvim 은 `stdpath("config")` 를 통해 링크 너머의 `lazy-lock.json` 에 쓴다 (확인됨)
 - fish 는 `config.fish` · `fish_plugins` · `functions/fish_greeting.fish` 만 링크. `conf.d/`·`fish_variables` 는 fisher/fish 가 만드는 머신 상태라 저장소에 없다. 새 머신에선 fisher 설치 후 `fisher update` 로 `fish_plugins` 목록이 복원된다 (§11, linux 는 `setup.sh shell` 이 해 준다)
 - `linux/` 의 niri · dms · foot · btop · kime 는 Wayland 세션에서만 의미 있다 (hypr 는 링크하지 않고 보관만). 파일 관리자는 nautilus — thunar 설정은 `archive/thunar`
 
 ## 2. 필수 — 없으면 `:checkhealth` 가 빨갛다
 
-| 도구 | 왜 필요한가 | mac (brew) | Arch (pacman) |
-| --- | --- | --- | --- |
-| **neovim ≥ 0.11** (현재 0.12.5) | `winborder`, 배경 자동 감지, `vim.lsp.config` 사용 | `neovim` | `neovim` |
-| **git, curl, wget, unzip, gzip, tar** | lazy.nvim 플러그인 clone, mason 이 LSP/포매터 다운로드·압축 해제 | 기본 + `wget` | `base` + `wget unzip` |
-| **C 컴파일러** | treesitter 파서 컴파일 | `xcode-select --install` | `base-devel` |
-| **ripgrep (`rg`), fd** | 파일·문자열 검색 (snacks.picker, grep) | `cargo install --locked ripgrep fd-find` (TOOLS.md 머리말) | `ripgrep fd` |
-| **fzf** | 퍼지 검색 백엔드 | `fzf` | `fzf` |
-| **lazygit** | Git UI (`<leader>gg`) | `lazygit` | `lazygit` |
-| **Nerd Font** | 아이콘 (mini.icons, lualine, 탐색기) | `--cask font-jetbrains-mono-nerd-font` | `ttf-jetbrainsmono-nerd` |
-| **node + npm** | mason 이 설치하는 LSP 대부분이 node 로 실행됨 (아래 §5) | `cargo install --locked fnm` 후 `fnm install --lts`. brew node 는 쓰지 말 것 (TOOLS.md 머리말) | `nodejs npm` |
-| **python3 + pip/venv** | ruff·debugpy·sqlfluff 실행, venv 선택 | `uv` 권장 (공식 설치 스크립트) | `python uv` |
+| 도구                                  | 왜 필요한가                                                      | mac (brew)                                                                                     | Arch (pacman)            |
+| ------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------ |
+| **neovim ≥ 0.11** (현재 0.12.5)       | `winborder`, 배경 자동 감지, `vim.lsp.config` 사용               | `neovim`                                                                                       | `neovim`                 |
+| **git, curl, wget, unzip, gzip, tar** | lazy.nvim 플러그인 clone, mason 이 LSP/포매터 다운로드·압축 해제 | 기본 + `wget`                                                                                  | `base` + `wget unzip`    |
+| **C 컴파일러**                        | treesitter 파서 컴파일                                           | `xcode-select --install`                                                                       | `base-devel`             |
+| **ripgrep (`rg`), fd**                | 파일·문자열 검색 (snacks.picker, grep)                           | `cargo install --locked ripgrep fd-find` (TOOLS.md 머리말)                                     | `ripgrep fd`             |
+| **fzf**                               | 퍼지 검색 백엔드                                                 | `fzf`                                                                                          | `fzf`                    |
+| **lazygit**                           | Git UI (`<leader>gg`)                                            | `lazygit`                                                                                      | `lazygit`                |
+| **Nerd Font**                         | 아이콘 (mini.icons, lualine, 탐색기)                             | `--cask font-jetbrains-mono-nerd-font`                                                         | `ttf-jetbrainsmono-nerd` |
+| **node + npm**                        | mason 이 설치하는 LSP 대부분이 node 로 실행됨 (아래 §5)          | `cargo install --locked fnm` 후 `fnm install --lts`. brew node 는 쓰지 말 것 (TOOLS.md 머리말) | `nodejs npm`             |
+| **python3 + pip/venv**                | ruff·debugpy·sqlfluff 실행, venv 선택                            | `uv` 권장 (공식 설치 스크립트)                                                                 | `python uv`              |
 
 터미널: 이미지 렌더(snacks.image)는 **kitty graphics protocol** 지원 터미널(ghostty · kitty · wezterm)에서만 된다. foot/기본 Terminal.app/WSL 콘솔은 안 됨.
 
@@ -103,38 +105,38 @@ DMS **플러그인**(지금은 Wallpaper Carousel)은 lock 파일만으론 안 �
 
 LSP 자체는 mason 이 자동 설치하지만, **런타임/툴체인은 시스템에 있어야** 한다.
 
-| 언어 | 필요한 것 | 왜 | 설치 |
-| --- | --- | --- | --- |
-| **Java** | JDK 21+ (`JAVA_HOME`) | jdtls 가 JDK 21 이상에서만 실행. lombok 은 java extra 가 자동 주입 | **sdkman** `sdk install java 21.0.10-amzn`. fish 는 fisher 의 `reitzig/sdkman-for-fish` 가 `conf.d/sdk.fish` 로 초기화 → **nvim 을 fish 터미널에서 실행**해야 java 가 잡힌다 (GUI 런처 ✘) |
-| **Rust** | rustup + `rust-analyzer` 컴포넌트 | mason 것은 툴체인과 버전이 어긋날 수 있어 rustup 으로 통일 (D4) | `rustup component add rust-analyzer`. 디버거 codelldb 는 mason |
-| **Python** | python3, uv | pyright(완성·이동) + ruff(진단·포맷). 진단은 ruff 만 (D1) | `uv python install 3.13`. 프로젝트 venv 는 `<leader>cv` 로 선택 |
-| **TS/JS** | node | vtsls · eslint · biome · prettier 전부 node. 디버그 실행기는 `tsx` 있으면 사용 | `npm i -g tsx` (선택) |
-| **C/C++** | clangd (mason) + 프로젝트의 `compile_commands.json` | 없으면 헤더 못 찾음 | CMake: `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`, 또는 `bear` |
-| **SQL** | DB 클라이언트 바이너리 | vim-dadbod 가 `psql`/`mysql`/`sqlite3` 를 **셸로 호출**한다. LSP 는 postgres_lsp(mason) — 단 **프로젝트 루트에 `postgres-language-server.jsonc` 가 있어야 붙는다** (`workspace_required`). 낱개 .sql 파일엔 안 붙음 | `postgresql`(psql), `mysql-client`, `sqlite`. 프로젝트에서 `postgres-language-server init` |
-| **Docker** | (없음) | dockerls · hadolint 모두 mason | |
-| **Markdown** | (없음) | markdown-preview 는 첫 빌드 때 바이너리 다운로드(인터넷 필요) | |
+| 언어         | 필요한 것                                           | 왜                                                                                                                                                                                                                  | 설치                                                                                                                                                                                      |
+| ------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Java**     | JDK 21+ (`JAVA_HOME`)                               | jdtls 가 JDK 21 이상에서만 실행. lombok 은 java extra 가 자동 주입                                                                                                                                                  | **sdkman** `sdk install java 21.0.10-amzn`. fish 는 fisher 의 `reitzig/sdkman-for-fish` 가 `conf.d/sdk.fish` 로 초기화 → **nvim 을 fish 터미널에서 실행**해야 java 가 잡힌다 (GUI 런처 ✘) |
+| **Rust**     | rustup + `rust-analyzer` 컴포넌트                   | mason 것은 툴체인과 버전이 어긋날 수 있어 rustup 으로 통일 (D4)                                                                                                                                                     | `rustup component add rust-analyzer`. 디버거 codelldb 는 mason                                                                                                                            |
+| **Python**   | python3, uv                                         | pyright(완성·이동) + ruff(진단·포맷). 진단은 ruff 만 (D1)                                                                                                                                                           | `uv python install 3.13`. 프로젝트 venv 는 `<leader>cv` 로 선택                                                                                                                           |
+| **TS/JS**    | node                                                | vtsls · eslint · biome · prettier 전부 node. 디버그 실행기는 `tsx` 있으면 사용                                                                                                                                      | `npm i -g tsx` (선택)                                                                                                                                                                     |
+| **C/C++**    | clangd (mason) + 프로젝트의 `compile_commands.json` | 없으면 헤더 못 찾음                                                                                                                                                                                                 | CMake: `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`, 또는 `bear`                                                                                                                                  |
+| **SQL**      | DB 클라이언트 바이너리                              | vim-dadbod 가 `psql`/`mysql`/`sqlite3` 를 **셸로 호출**한다. LSP 는 postgres_lsp(mason) — 단 **프로젝트 루트에 `postgres-language-server.jsonc` 가 있어야 붙는다** (`workspace_required`). 낱개 .sql 파일엔 안 붙음 | `postgresql`(psql), `mysql-client`, `sqlite`. 프로젝트에서 `postgres-language-server init`                                                                                                |
+| **Docker**   | (없음)                                              | dockerls · hadolint 모두 mason                                                                                                                                                                                      |                                                                                                                                                                                           |
+| **Markdown** | (없음)                                              | markdown-preview 는 첫 빌드 때 바이너리 다운로드(인터넷 필요)                                                                                                                                                       |                                                                                                                                                                                           |
 
 ## 4. 선택 기능
 
-| 기능 | 필요한 것 | 설치 |
-| --- | --- | --- |
-| 이미지 렌더 (png/jpg/webp…) | `imagemagick` | `brew install imagemagick` / `pacman -S imagemagick` |
-| **PDF 렌더** | imagemagick + **ghostscript (`gs`)** — imagemagick 이 PDF 를 gs 에 위임. `magick -list format` 에 PDF 가 있어도 gs 없으면 실패 | `brew install ghostscript` / `pacman -S ghostscript` |
-| Mermaid 다이어그램 | `mmdc` | `npm i -g @mermaid-js/mermaid-cli` |
-| LaTeX 수식 렌더 | `tectonic` 또는 `pdflatex` | `brew install tectonic` |
-| 클립보드 (Linux) | `wl-clipboard`(Wayland) / `xclip`(X11) | WSL 은 `win32yank` |
-| 셸 편의 | `bat`(프리뷰 하이라이트) `eza`(ls) | TOOLS.md |
+| 기능                        | 필요한 것                                                                                                                      | 설치                                                 |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| 이미지 렌더 (png/jpg/webp…) | `imagemagick`                                                                                                                  | `brew install imagemagick` / `pacman -S imagemagick` |
+| **PDF 렌더**                | imagemagick + **ghostscript (`gs`)** — imagemagick 이 PDF 를 gs 에 위임. `magick -list format` 에 PDF 가 있어도 gs 없으면 실패 | `brew install ghostscript` / `pacman -S ghostscript` |
+| Mermaid 다이어그램          | `mmdc`                                                                                                                         | `npm i -g @mermaid-js/mermaid-cli`                   |
+| LaTeX 수식 렌더             | `tectonic` 또는 `pdflatex`                                                                                                     | `brew install tectonic`                              |
+| 클립보드 (Linux)            | `wl-clipboard`(Wayland) / `xclip`(X11)                                                                                         | WSL 은 `win32yank`                                   |
+| 셸 편의                     | `bat`(프리뷰 하이라이트) `eza`(ls)                                                                                             | TOOLS.md                                             |
 
 ## 5. mason 이 자동 설치하는 것과 그 런타임
 
 `:Mason` 에서 확인. **런타임이 없으면 설치는 돼도 실행이 안 된다.**
 
-| 런타임 | mason 패키지 |
-| --- | --- |
-| node | vtsls, eslint-lsp, biome, prettier, tailwindcss-language-server, json-lsp, yaml-language-server, dockerfile-language-server, docker-compose-language-service, markdownlint-cli2, markdown-toc, pyright, js-debug-adapter |
-| python | ruff, debugpy, sqlfluff |
-| JDK | jdtls, java-debug-adapter, java-test, lemminx |
-| 없음 (정적 바이너리) | clangd, codelldb, lua-language-server, marksman, shellcheck, shfmt, stylua, taplo, hadolint, postgres-language-server, tree-sitter-cli, dprint |
+| 런타임               | mason 패키지                                                                                                                                                                                                             |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| node                 | vtsls, eslint-lsp, biome, prettier, tailwindcss-language-server, json-lsp, yaml-language-server, dockerfile-language-server, docker-compose-language-service, markdownlint-cli2, markdown-toc, pyright, js-debug-adapter |
+| python               | ruff, debugpy, sqlfluff                                                                                                                                                                                                  |
+| JDK                  | jdtls, java-debug-adapter, java-test, lemminx                                                                                                                                                                            |
+| 없음 (정적 바이너리) | clangd, codelldb, lua-language-server, marksman, shellcheck, shfmt, stylua, taplo, hadolint, postgres-language-server, tree-sitter-cli, dprint                                                                           |
 
 Go · luarocks · PHP · julia 는 `:checkhealth mason` 이 경고하지만 **현재 패키지엔 불필요**.
 
@@ -166,23 +168,23 @@ nvim                      플러그인 자동 설치 (lazy.nvim bootstrap). 끝�
 
 바꾸려면 `lua/config/options.lua` 에서 **lazy 로드 전에** 설정해야 한다.
 
-| 플래그 | 현재 | 의미 |
-| --- | --- | --- |
-| `lazyvim_python_lsp` | `pyright` | `basedpyright` 로 교체 가능 |
-| `lazyvim_python_ruff` | `ruff` | |
-| `lazyvim_rust_diagnostics` | `rust-analyzer` | `bacon-ls` 로 교체 가능 |
-| `lazyvim_ts_lsp` | `vtsls` | `tsgo` 실험 가능 |
-| `lazyvim_prettier_needs_config` | `false` | true 면 프로젝트에 prettier 설정 있을 때만 포맷 |
-| `lazyvim_eslint_auto_format` | `true` | 저장 시 eslint fix |
+| 플래그                          | 현재            | 의미                                            |
+| ------------------------------- | --------------- | ----------------------------------------------- |
+| `lazyvim_python_lsp`            | `pyright`       | `basedpyright` 로 교체 가능                     |
+| `lazyvim_python_ruff`           | `ruff`          |                                                 |
+| `lazyvim_rust_diagnostics`      | `rust-analyzer` | `bacon-ls` 로 교체 가능                         |
+| `lazyvim_ts_lsp`                | `vtsls`         | `tsgo` 실험 가능                                |
+| `lazyvim_prettier_needs_config` | `false`         | true 면 프로젝트에 prettier 설정 있을 때만 포맷 |
+| `lazyvim_eslint_auto_format`    | `true`          | 저장 시 eslint fix                              |
 
 ## 8. 머신별 상태 (저장소 밖, 백업 대상 아님)
 
-| 경로 | 내용 |
-| --- | --- |
-| `~/.local/share/nvim/lazy/` | 플러그인 본체 (lazy-lock.json 으로 재현) |
-| `~/.local/share/nvim/mason/` | LSP/포매터 바이너리 |
+| 경로                                             | 내용                                                                   |
+| ------------------------------------------------ | ---------------------------------------------------------------------- |
+| `~/.local/share/nvim/lazy/`                      | 플러그인 본체 (lazy-lock.json 으로 재현)                               |
+| `~/.local/share/nvim/mason/`                     | LSP/포매터 바이너리                                                    |
 | `~/.local/share/nvim/dadbod_ui/connections.json` | **DB 접속 정보** — `:DBUIAddConnection` 으로 등록. 저장소에 넣지 말 것 |
-| `~/.local/state/nvim/` | 세션·undo·shada |
+| `~/.local/state/nvim/`                           | 세션·undo·shada                                                        |
 
 ## 9. 환경별 주의
 
@@ -195,14 +197,14 @@ nvim                      플러그인 자동 설치 (lazy.nvim bootstrap). 끝�
     helix 는 커서를 직접 그려 어느 터미널에서나 그 모양이지만, nvim 은 터미널 커서를 쓴다
 - **ghostty 단축키 (linux, `ghostty/config.arch`)** — Super = Cmd. Super 조합은 niri 가 먼저 가져가므로 niri 에서 빈 키만 쓴다
 
-  | 키 | 동작 |
-  | --- | --- |
-  | `Super+D` / `Super+Shift+D` | 오른쪽 / 아래로 분할 (맥 ⌘D · ⌘⇧D) |
-  | `Ctrl+Alt+←↑↓→` · `Super+Ctrl+[ ]` | 분할 사이 이동 · 이전/다음 분할 |
-  | `Super+Ctrl+Shift+←↑↓→` · `Ctrl+Shift+Enter` | 분할 크기 · 현재 분할만 크게 |
-  | `Super+W` | 현재 분할 닫기 (마지막이면 탭 닫힘, 맥 ⌘W) |
-  | `Ctrl+Shift+T` / `Ctrl+Shift+W` | 새 탭 / 탭 통째로 닫기 |
-  | `Ctrl+1~9` | 번호 탭으로 (기본 Alt+1~9 는 지움) |
+  | 키                                           | 동작                                       |
+  | -------------------------------------------- | ------------------------------------------ |
+  | `Super+D` / `Super+Shift+D`                  | 오른쪽 / 아래로 분할 (맥 ⌘D · ⌘⇧D)         |
+  | `Ctrl+Alt+←↑↓→` · `Super+Ctrl+[ ]`           | 분할 사이 이동 · 이전/다음 분할            |
+  | `Super+Ctrl+Shift+←↑↓→` · `Ctrl+Shift+Enter` | 분할 크기 · 현재 분할만 크게               |
+  | `Super+W`                                    | 현재 분할 닫기 (마지막이면 탭 닫힘, 맥 ⌘W) |
+  | `Ctrl+Shift+T` / `Ctrl+Shift+W`              | 새 탭 / 탭 통째로 닫기                     |
+  | `Ctrl+1~9`                                   | 번호 탭으로 (기본 Alt+1~9 는 지움)         |
 
   `Ctrl+T` · `Ctrl+W` 로 탭을 열고 닫지 않는 이유: ghostty 가 가로채면 nvim 의 창 명령(`Ctrl+W h/j/k/l` …) ·
   셸의 단어 지우기 · fzf 의 파일 찾기(`Ctrl+T`)가 막힌다. 맥은 Cmd 가 터미널 프로그램으로 안 가서 괜찮은 것.
@@ -244,14 +246,14 @@ DankMaterialShell(DMS)은 2026-11에 Dux Shell(duxlabs-dev)로 이름이 바뀌�
 
 `setup.sh` 가 하는 일 (단계 이름으로 골라 돌릴 수 있다: `setup.sh qylock`). 여러 번 돌려도 이미 된 단계는 건너뛴다.
 
-| 단계 | 내용 |
-| --- | --- |
-| `packages` | [linux/packages.txt](linux/packages.txt) 에서 빠진 것만 `pacman -S --needed` → `paru -S --needed`. `dms` 항목은 확인만 |
-| `link` | `link.sh` — nvim · foot · fish · kime … 심링크 |
-| `shell` | fisher + `fish_plugins` 의 플러그인, sdkman + JDK (`JAVA_ID=… setup.sh shell` 로 버전 변경) — §11 |
-| `restore` | `link.sh --restore` — DMS · niri 설정 스냅샷(§1-1). 덮기 전에 묻는다. 이어서 `dms plugins restore` 로 DMS 플러그인 설치 |
-| `qylock` | 로그인 · 잠금 화면 (아래). sudo 가 필요하다 |
-| `apps` | 기본 앱. 이미지는 Loupe, PDF 와 전자책은 zathura (지정이 없으면 이미지는 zen 브라우저, PDF 는 onlyoffice 가 연다) |
+| 단계       | 내용                                                                                                                    |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `packages` | [linux/packages.txt](linux/packages.txt) 에서 빠진 것만 `pacman -S --needed` → `paru -S --needed`. `dms` 항목은 확인만  |
+| `link`     | `link.sh` — nvim · foot · fish · kime … 심링크                                                                          |
+| `shell`    | fisher + `fish_plugins` 의 플러그인, sdkman + JDK (`JAVA_ID=… setup.sh shell` 로 버전 변경) — §11                       |
+| `restore`  | `link.sh --restore` — DMS · niri 설정 스냅샷(§1-1). 덮기 전에 묻는다. 이어서 `dms plugins restore` 로 DMS 플러그인 설치 |
+| `qylock`   | 로그인 · 잠금 화면 (아래). sudo 가 필요하다                                                                             |
+| `apps`     | 기본 앱. 이미지는 Loupe, PDF 와 전자책은 zathura (지정이 없으면 이미지는 zen 브라우저, PDF 는 onlyoffice 가 연다)       |
 
 ### 10-1. 패키지 목록 — `linux/packages.txt`
 
@@ -266,13 +268,14 @@ DankMaterialShell(DMS)은 2026-11에 Dux Shell(duxlabs-dev)로 이름이 바뀌�
 
 [Darkkal44/qylock](https://github.com/Darkkal44/qylock) 의 `enfield` 테마. **둘은 다른 프로그램이 같은 테마를 띄우는 것**이다.
 
-| | 프로그램 | 위치 |
-| --- | --- | --- |
-| 로그인 화면 | SDDM (Qt6 greeter) | 테마 `/usr/share/sddm/themes/enfield`, 지정 `/etc/sddm.conf.d/theme.conf` |
-| 잠금 화면 | quickshell (`WlSessionLock`) + qylock 의 SDDM 흉내 shim | `~/.local/share/quickshell-lockscreen/lock.sh` |
-| 원본 | qylock clone | `~/.local/share/qylock` (잠금 화면의 `themes_link` 가 여기를 가리킨다) |
+|             | 프로그램                                                | 위치                                                                      |
+| ----------- | ------------------------------------------------------- | ------------------------------------------------------------------------- |
+| 로그인 화면 | SDDM (Qt6 greeter)                                      | 테마 `/usr/share/sddm/themes/enfield`, 지정 `/etc/sddm.conf.d/theme.conf` |
+| 잠금 화면   | quickshell (`WlSessionLock`) + qylock 의 SDDM 흉내 shim | `~/.local/share/quickshell-lockscreen/lock.sh`                            |
+| 원본        | qylock clone                                            | `~/.local/share/qylock` (잠금 화면의 `themes_link` 가 여기를 가리킨다)    |
 
 필요한 패키지 (`packages.txt` 의 "잠금 · 로그인 화면"):
+
 - `qt6-multimedia` + `qt6-multimedia-ffmpeg` — 배경 영상 `bg.mp4`. Qt 는 FFmpeg 엔진을 쓴다 (gstreamer 엔진 불필요)
 - `qt6-5compat` — 테마가 `import Qt5Compat.GraphicalEffects` (블러 · 그림자)
 - **Qt5 패키지는 필요 없다** — README 의 "Qt5 Legacy Mode"(`qt5.sh`, `qt5-graphicaleffects`)는 Qt5 SDDM 을 쓰는 배포판용. Arch 의 SDDM 은 Qt6
@@ -289,10 +292,10 @@ qylock 을 다시 설치(`quickshell.sh`)하면 패치가 사라지므로 `setup
 
 DMS 는 자체 잠금 화면 대신 외부 명령을 쓰게 할 수 있다. 둘 다 `settings.json` 에 있어 `restore` 로 함께 돌아온다.
 
-| DMS 설정 (Settings → Power) | 값 | 효과 |
-| --- | --- | --- |
-| Custom Power Actions → Lock | `~/.local/share/quickshell-lockscreen/lock.sh` | DMS 가 잠글 일이 생기면 qylock 을 띄운다 |
-| Lock before suspend | 켬 | **덮개만 닫아도** 잠긴다 (logind 의 sleep delay inhibitor 로 확인: `systemd-inhibit --list`) |
+| DMS 설정 (Settings → Power) | 값                                             | 효과                                                                                         |
+| --------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Custom Power Actions → Lock | `~/.local/share/quickshell-lockscreen/lock.sh` | DMS 가 잠글 일이 생기면 qylock 을 띄운다                                                     |
+| Lock before suspend         | 켬                                             | **덮개만 닫아도** 잠긴다 (logind 의 sleep delay inhibitor 로 확인: `systemd-inhibit --list`) |
 
 - 단축키 Ctrl+Cmd+Q(`Mod+Ctrl+Q`)는 `dms ipc call lock lock` — `lock.sh` 를 직접 부르면 DMS 가 모르고 자기 잠금을 또 시도해
   niri 가 "refusing lock as already locked" 로 거절하던 경합이 생긴다. DMS 를 거치면 한 번만 뜬다
@@ -303,17 +306,17 @@ DMS 는 자체 잠금 화면 대신 외부 명령을 쓰게 할 수 있다. 둘 
 DMS 는 배경화면 · 라이트/다크가 바뀔 때마다 matugen 으로 Material3 색을 뽑고, 앱마다 색 파일을 만든다.
 저장소는 그 파일을 **참조만** 한다 (색 자체는 담지 않는다).
 
-| 앱 | 방법 |
-| --- | --- |
-| foot | `foot.ini` 가 DMS 생성 `~/.config/foot/dank-colors.ini` 를 `include` |
-| ghostty | `theme = dankcolors` (DMS 생성 `~/.config/ghostty/themes/dankcolors`) |
-| fastfetch · fish 인사말 | 터미널 16색 번호만 쓴다 → 위 터미널 팔레트를 그대로 따라감 |
-| **btop** | DMS 가 안 만들어 주므로 **matugen 사용자 템플릿**: `linux/matugen/templates/btop.theme` → `~/.config/btop/themes/dank.theme`, `btop.conf` 의 `color_theme = "dank"` |
-| ghostty 탭 바 | 같은 방식: `linux/matugen/templates/ghostty-tabs.css` → `~/.config/ghostty/tabs.css` (터미널 배경색 · 78% 를 탭 바에도 깔아 이어지게) |
-| kime 트레이 아이콘 | 같은 방식: `linux/matugen/templates/kime.yaml` → `~/.config/kime/config.yaml` (다크면 White, 라이트면 Black). post_hook 이 색이 바뀌었을 때만 kime 을 재시작 |
-| nvim | tokyonight day/night 를 터미널 배경 밝기로 고른다 (README) |
+| 앱                      | 방법                                                                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| foot                    | `foot.ini` 가 DMS 생성 `~/.config/foot/dank-colors.ini` 를 `include`                                                                                                |
+| ghostty                 | `theme = dankcolors` (DMS 생성 `~/.config/ghostty/themes/dankcolors`)                                                                                               |
+| fastfetch · fish 인사말 | 터미널 16색 번호만 쓴다 → 위 터미널 팔레트를 그대로 따라감                                                                                                          |
+| **btop**                | DMS 가 안 만들어 주므로 **matugen 사용자 템플릿**: `linux/matugen/templates/btop.theme` → `~/.config/btop/themes/dank.theme`, `btop.conf` 의 `color_theme = "dank"` |
+| ghostty 탭 바           | 같은 방식: `linux/matugen/templates/ghostty-tabs.css` → `~/.config/ghostty/tabs.css` (터미널 배경색 · 78% 를 탭 바에도 깔아 이어지게)                               |
+| kime 트레이 아이콘      | 같은 방식: `linux/matugen/templates/kime.yaml` → `~/.config/kime/config.yaml` (다크면 White, 라이트면 Black). post_hook 이 색이 바뀌었을 때만 kime 을 재시작        |
+| nvim                    | tokyonight day/night 를 터미널 배경 밝기로 고른다 (README)                                                                                                          |
 
-**matugen 사용자 템플릿** (`linux/matugen` → `~/.config/matugen` 링크): DMS 설정 Theme → *Run User Templates*(기본 켜짐)이면
+**matugen 사용자 템플릿** (`linux/matugen` → `~/.config/matugen` 링크): DMS 설정 Theme → _Run User Templates_(기본 켜짐)이면
 DMS 가 색을 뽑을 때 `~/.config/matugen/config.toml` 의 템플릿도 함께 돌린다. 템플릿에선 Material3 색 `{{colors.<역할>.default.hex}}`
 과 DMS 의 터미널 16색 `{{dank16.colorN.default.hex}}` 를 쓸 수 있다. 다른 앱도 같은 식으로 추가하면 된다.
 
@@ -404,14 +407,14 @@ GUI 가 편하면 `baobab`(GNOME 디스크 사용량 분석기)을 깔아 쓴다
 
 ### 자주 커지는 곳과 정리 명령
 
-| 위치 | 무엇 | 정리 | 2026-10-22 크기 |
-| --- | --- | --- | --- |
-| `/var/cache/pacman/pkg` | 받아 둔 예전 버전 패키지 | `sudo paccache -rk1` (설치본 1개만 남김, `pacman-contrib`) · 되돌릴 여유를 두려면 `-rk2` | 4.5G |
-| `~/.cache/paru` | AUR 빌드 찌꺼기 (clone · 빌드 파일) | `paru -Sc` (pacman 캐시까지 묻는다 — 질문마다 y/n) | 849M |
-| `~/.sdkman/tmp` | sdkman 이 받은 JDK zip | `sdk flush tmp` (§11) | 324M |
-| systemd 저널 | 시스템 로그 | `sudo journalctl --vacuum-size=200M` | 49M |
-| `~/.cache` 전체 | 앱 캐시 (브라우저 · nvim · mason …) | `gdu ~/.cache` 로 보고 큰 것만. 통째로 지워도 앱이 다시 만들지만 첫 실행이 느려진다 | 2.1G |
-| 안 쓰는 의존성 | 지운 프로그램이 남긴 패키지 | `pacman -Qdtq` 로 목록 확인 → `sudo pacman -Rns $(pacman -Qdtq)` (CachyOS fish 의 `cleanup` alias 가 같은 일) | — |
+| 위치                    | 무엇                                | 정리                                                                                                          | 2026-10-22 크기 |
+| ----------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------- |
+| `/var/cache/pacman/pkg` | 받아 둔 예전 버전 패키지            | `sudo paccache -rk1` (설치본 1개만 남김, `pacman-contrib`) · 되돌릴 여유를 두려면 `-rk2`                      | 4.5G            |
+| `~/.cache/paru`         | AUR 빌드 찌꺼기 (clone · 빌드 파일) | `paru -Sc` (pacman 캐시까지 묻는다 — 질문마다 y/n)                                                            | 849M            |
+| `~/.sdkman/tmp`         | sdkman 이 받은 JDK zip              | `sdk flush tmp` (§11)                                                                                         | 324M            |
+| systemd 저널            | 시스템 로그                         | `sudo journalctl --vacuum-size=200M`                                                                          | 49M             |
+| `~/.cache` 전체         | 앱 캐시 (브라우저 · nvim · mason …) | `gdu ~/.cache` 로 보고 큰 것만. 통째로 지워도 앱이 다시 만들지만 첫 실행이 느려진다                           | 2.1G            |
+| 안 쓰는 의존성          | 지운 프로그램이 남긴 패키지         | `pacman -Qdtq` 로 목록 확인 → `sudo pacman -Rns $(pacman -Qdtq)` (CachyOS fish 의 `cleanup` alias 가 같은 일) | —               |
 
 - `bleachbit`(GUI)은 위 항목과 브라우저 캐시 등을 체크박스로 골라 지우는 도구다. 필요하면 `sudo pacman -S bleachbit`.
   root 로 실행하는 모드는 시스템 파일까지 건드리므로 항목을 확인하고 쓸 것
@@ -422,10 +425,10 @@ GUI 가 편하면 `baobab`(GNOME 디스크 사용량 분석기)을 깔아 쓴다
 niri 단축키는 `linux/niri/dms/binds.kdl`에 있다. 맥의 ⌘⇧ 자리를 Alt+Shift로 옮겼다.
 niri에서 비어 있던 조합이라 겹치는 것이 없다 (Alt+Shift는 창 전환 `Alt+Shift+Tab`만 쓴다).
 
-| 키 | 동작 | 맥 |
-| --- | --- | --- |
-| `Alt+Shift+3` | 전체 화면 (`dms screenshot full`) | ⌘⇧3 |
-| `Alt+Shift+4` | 영역 선택 (`dms screenshot region`) | ⌘⇧4 |
+| 키            | 동작                                         | 맥           |
+| ------------- | -------------------------------------------- | ------------ |
+| `Alt+Shift+3` | 전체 화면 (`dms screenshot full`)            | ⌘⇧3          |
+| `Alt+Shift+4` | 영역 선택 (`dms screenshot region`)          | ⌘⇧4          |
 | `Alt+Shift+5` | 포커스된 창 + 둥근 모서리, 그림자, 투명 여백 | ⌘⇧4 후 Space |
 
 모두 `~/Pictures/Screenshots`에 저장되고 클립보드에도 복사된다.
@@ -436,4 +439,3 @@ DMS가 창을 PNG로 넘겨주면 ImageMagick으로 모서리를 깎고 그림�
 - 필요한 패키지: `imagemagick`, `wl-clipboard`, `libnotify` (`packages.txt`에 있다)
 - 새로 설치할 때는 `setup.sh`가 패키지 설치, 스크립트 링크, 단축키(binds.kdl 복원)를 모두 한다
 - 꾸미기나 화살표 넣기가 필요하면 Gradia(`pacman -S gradia`)로 저장된 이미지를 연다. 지금은 깔지 않았다
-

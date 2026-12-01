@@ -19,12 +19,12 @@ git clone https://github.com/AmitaWhite/Dotfile.git ~/Dotfile
 LazyVim이나 DMS가 기본으로 해주는 건 그대로 쓰고, 내가 바꾼 것만 여기 둔다.
 기본값과 같은 설정까지 들고 있으면 환경이 업데이트될 때마다 충돌이 난다.
 
-| 담음 | 안 담음 |
-| --- | --- |
-| 직접 바꾼 키맵, 옵션, 색 보정 | 기본값과 같은 설정 |
-| OS별로 쓰는 프로그램 목록 ([TOOLS.md](TOOLS.md)) | 프로그램이 알아서 만드는 설정과 상태 파일 |
-| 셸 설정 중 손으로 쓴 부분 | fisher가 만드는 `conf.d/`, `fish_variables` |
-| 도구가 직접 쓰는 설정의 사본 (`links.txt`의 `pull`) | DMS가 배경화면에서 뽑는 색 같은 생성값 |
+| 담음                                                | 안 담음                                     |
+| --------------------------------------------------- | ------------------------------------------- |
+| 직접 바꾼 키맵, 옵션, 색 보정                       | 기본값과 같은 설정                          |
+| OS별로 쓰는 프로그램 목록 ([TOOLS.md](TOOLS.md))    | 프로그램이 알아서 만드는 설정과 상태 파일   |
+| 셸 설정 중 손으로 쓴 부분                           | fisher가 만드는 `conf.d/`, `fish_variables` |
+| 도구가 직접 쓰는 설정의 사본 (`links.txt`의 `pull`) | DMS가 배경화면에서 뽑는 색 같은 생성값      |
 
 nvim에 이 기준을 적용한 과정은 [REFACTOR.md](REFACTOR.md) Phase 1~5에 있다. 플러그인 설정 파일이 20개에서 10개로 줄었다.
 
@@ -52,12 +52,12 @@ link.sh      심링크 스크립트. 어디에 무엇을 거는지는 links.txt
 
 ## 문서
 
-| 문서 | 내용 |
-| --- | --- |
-| [SETUP.md](SETUP.md) | 새 머신 세팅. 필요한 도구와 이유, 언어별 툴체인, 환경별 주의(§9), CachyOS + DMS 설치(§10), fisher와 sdkman(§11), 디스크 정리(§12) |
-| [docs/guide.html](docs/guide.html) | nvim 기능 가이드. 상황별로 키를 직접 눌러보며 익히는 페이지 |
-| [TOOLS.md](TOOLS.md) | 쓰는 CLI/TUI 도구 목록 |
-| [REFACTOR.md](REFACTOR.md) | 정리하면서 내린 결정, 겪은 사고, 글쓰기 규칙 |
+| 문서                               | 내용                                                                                                                              |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [SETUP.md](SETUP.md)               | 새 머신 세팅. 필요한 도구와 이유, 언어별 툴체인, 환경별 주의(§9), CachyOS + DMS 설치(§10), fisher와 sdkman(§11), 디스크 정리(§12) |
+| [docs/guide.html](docs/guide.html) | nvim 기능 가이드. 상황별로 키를 직접 눌러보며 익히는 페이지                                                                       |
+| [TOOLS.md](TOOLS.md)               | 쓰는 CLI/TUI 도구 목록                                                                                                            |
+| [REFACTOR.md](REFACTOR.md)         | 정리하면서 내린 결정, 겪은 사고, 글쓰기 규칙                                                                                      |
 
 ---
 
@@ -94,27 +94,27 @@ lua/util/jslint.lua       JS/TS 프로젝트가 eslint 를 쓰는지 biome 을 �
 
 ### 개인 키맵
 
-| 키           | 모드 | 동작                                  |
-| ------------ | ---- | ------------------------------------- |
-| `jk`         | i    | ESC                                   |
-| `<leader>fh` | n    | 오른쪽 세로 터미널 (snacks.terminal)  |
-| `<C-\>`      | n, t | 플로팅 터미널 열기/닫기 (터미널 안에서도) |
+| 키                 | 모드         | 동작                                                                        |
+| ------------------ | ------------ | --------------------------------------------------------------------------- |
+| `jk`               | i            | ESC                                                                         |
+| `<leader>fh`       | n            | 오른쪽 세로 터미널 (snacks.terminal)                                        |
+| `<C-\>`            | n, t         | 플로팅 터미널 열기/닫기 (터미널 안에서도)                                   |
 | `]p` / `[p` / `gp` | n (PDF 버퍼) | PDF 다음 / 이전 / 번호로 이동 (`autocmds.lua`, snacks에는 페이지 키가 없음) |
 
 나머지는 LazyVim 기본값이다. 자주 쓰는 것:
 
-| 키                       | 동작                                      |
-| ------------------------ | ----------------------------------------- |
-| `<leader>qq`             | 전부 종료 (`:q`는 창 하나만 닫는다)       |
-| `<C-/>` / `<leader>ft`   | 아래 터미널 열기/닫기                     |
-| `<leader>-` / `<leader>\|` | 창 가로 / 세로 분할, `<leader>wd`로 닫기 |
-| `<leader><tab><tab>`     | 새 탭 (`<leader><tab>` 그룹)              |
-| `<leader>e`              | 파일 탐색기 (snacks.explorer)             |
-| `<leader><space>` / `<leader>/` | 파일 찾기 / grep (snacks.picker)   |
-| `<leader>sh`             | 도움말 검색                               |
-| `<leader>tt` / `tr` / `ts` | 테스트 파일 실행 / 가장 가까운 테스트 / 요약 |
-| `<leader>cD`             | docstring 생성 (vim-doge)                 |
-| `]t` / `[t`              | 다음 / 이전 TODO 주석                     |
+| 키                              | 동작                                         |
+| ------------------------------- | -------------------------------------------- |
+| `<leader>qq`                    | 전부 종료 (`:q`는 창 하나만 닫는다)          |
+| `<C-/>` / `<leader>ft`          | 아래 터미널 열기/닫기                        |
+| `<leader>-` / `<leader>\|`      | 창 가로 / 세로 분할, `<leader>wd`로 닫기     |
+| `<leader><tab><tab>`            | 새 탭 (`<leader><tab>` 그룹)                 |
+| `<leader>e`                     | 파일 탐색기 (snacks.explorer)                |
+| `<leader><space>` / `<leader>/` | 파일 찾기 / grep (snacks.picker)             |
+| `<leader>sh`                    | 도움말 검색                                  |
+| `<leader>tt` / `tr` / `ts`      | 테스트 파일 실행 / 가장 가까운 테스트 / 요약 |
+| `<leader>cD`                    | docstring 생성 (vim-doge)                    |
+| `]t` / `[t`                     | 다음 / 이전 TODO 주석                        |
 
 ### extras와 언어 도구
 
@@ -127,12 +127,12 @@ lua/util/jslint.lua       JS/TS 프로젝트가 eslint 를 쓰는지 biome 을 �
 
 `lua/plugins/lsp.lua`에서 직접 바꾼 것:
 
-| 언어   | 서버           | 비고 |
-| ------ | -------------- | ---- |
-| Python | pyright + ruff | 진단은 ruff만 낸다. pyright는 자동완성, 정의 이동, hover 담당 (타입 에러는 표시 안 됨) |
-| SQL    | postgres_lsp   | sql extra에 LSP가 없어서 직접 추가 |
-| JS/TS  | vtsls + eslint 또는 biome | 프로젝트에 eslint 설정이 있으면 eslint와 prettier, 없으면 biome이 검사와 포맷을 맡는다. biome.json이 없어도 biome 기본 규칙으로 돌고, 이때 들여쓰기만 prettier와 같은 공백 2칸으로 맞춘다. 린터가 붙은 버퍼에서는 vtsls의 "안 쓰는 변수, import" 진단을 버린다 (같은 경고가 두 번 뜨던 것) |
-| HTML, JSP | html + emmet_language_server | JSP에서도 HTML 태그 완성과 Emmet. emmet은 html, jsp에만 켬 (React, CSS에는 안 켬) |
+| 언어      | 서버                         | 비고                                                                                                                                                                                                                                                                                       |
+| --------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Python    | pyright + ruff               | 진단은 ruff만 낸다. pyright는 자동완성, 정의 이동, hover 담당 (타입 에러는 표시 안 됨)                                                                                                                                                                                                     |
+| SQL       | postgres_lsp                 | sql extra에 LSP가 없어서 직접 추가                                                                                                                                                                                                                                                         |
+| JS/TS     | vtsls + eslint 또는 biome    | 프로젝트에 eslint 설정이 있으면 eslint와 prettier, 없으면 biome이 검사와 포맷을 맡는다. biome.json이 없어도 biome 기본 규칙으로 돌고, 이때 들여쓰기만 prettier와 같은 공백 2칸으로 맞춘다. 린터가 붙은 버퍼에서는 vtsls의 "안 쓰는 변수, import" 진단을 버린다 (같은 경고가 두 번 뜨던 것) |
+| HTML, JSP | html + emmet_language_server | JSP에서도 HTML 태그 완성과 Emmet. emmet은 html, jsp에만 켬 (React, CSS에는 안 켬)                                                                                                                                                                                                          |
 
 Java(jdtls, lombok 포함)는 extras 기본값 그대로다.
 mason이 자동으로 까는 것은 `stylua`, `shellcheck`, `shfmt`, `lemminx`. rust-analyzer는 rustup 컴포넌트로 깐다(mason에서는 안 깐다).

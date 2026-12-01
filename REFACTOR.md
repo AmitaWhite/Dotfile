@@ -133,11 +133,11 @@ nvim 0.12.4 가 `libtree-sitter.0.26.dylib` 에 동적 링크돼 있어 nvim 이
 
 **설계 정리** — 설정 파일은 소유권이 셋으로 갈린다:
 
-| 범주 | 예 | 방식 |
-| --- | --- | --- |
-| 저장소가 소유 (손으로 씀) | nvim · helix · fish · ghostty · foot · btop · starship | `link` (심링크) |
-| 도구가 소유, 저장소는 사본 | DMS 가 쓰는 niri `config.kdl` | **`pull`** (시스템 → 저장소) |
-| 파생 · 휘발성 | Material3 추출 색상 | 저장소에 넣지 않음 |
+| 범주                       | 예                                                     | 방식                         |
+| -------------------------- | ------------------------------------------------------ | ---------------------------- |
+| 저장소가 소유 (손으로 씀)  | nvim · helix · fish · ghostty · foot · btop · starship | `link` (심링크)              |
+| 도구가 소유, 저장소는 사본 | DMS 가 쓰는 niri `config.kdl`                          | **`pull`** (시스템 → 저장소) |
+| 파생 · 휘발성              | Material3 추출 색상                                    | 저장소에 넣지 않음           |
 
 - [x] `link.sh` 에 `pull` 모드 추가 — `links.txt` 4번째 칸. 평소엔 건드리지 않고 `./link.sh --pull` 일 때만
       시스템 → 저장소로 복사. 동일하면 `same`, 시스템에 없으면 `SKIP`, 대상이 심링크면 `WARN`.
@@ -161,16 +161,16 @@ nvim 0.12.4 가 `libtree-sitter.0.26.dylib` 에 동적 링크돼 있어 nvim 이
 
 DMS 가 쓰는 파일 분류 (실측):
 
-| 파일 | 담는가 | 이유 |
-| --- | --- | --- |
-| `DankMaterialShell/settings.json` · `plugin_settings.json` | ✅ pull | 내가 고른 값. 바 · 런처 · 스킴 · 커서 … |
-| `niri/dms/binds.kdl` | ✅ pull | 키바인드 전부. `config.kdl` 엔 `binds {}` 가 없다 (→ niri 단독 실행 불가, DMS 전제로 결정) |
-| `niri/dms/layout.kdl` · `input.kdl` | ✅ pull | gaps · 터치패드. settings.json 에 없고 **이 kdl 자체가 저장 위치** |
-| `niri/dms/colors.kdl`, `foot/dank-colors.ini`, ghostty `dankcolors`, gtk `dank-colors.css` … | ❌ | 배경화면에서 매번 재생성 |
-| `niri/dms/alttab.kdl` · `cursor.kdl` | ❌ | settings.json(`cornerRadius` · `cursorSettings`)에서 파생 |
-| `niri/dms/outputs.kdl` | ❌ | 모니터마다 다르다 |
-| `niri/dms/windowrules.kdl` · `wpblur.kdl` | ❌ | 아래 참고 |
-| `~/.local/state/DankMaterialShell/session.json` | ❌ | 상태 (라이트 모드 여부 · 배경화면 경로 · 런처 기록) |
+| 파일                                                                                         | 담는가  | 이유                                                                                       |
+| -------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------ |
+| `DankMaterialShell/settings.json` · `plugin_settings.json`                                   | ✅ pull | 내가 고른 값. 바 · 런처 · 스킴 · 커서 …                                                    |
+| `niri/dms/binds.kdl`                                                                         | ✅ pull | 키바인드 전부. `config.kdl` 엔 `binds {}` 가 없다 (→ niri 단독 실행 불가, DMS 전제로 결정) |
+| `niri/dms/layout.kdl` · `input.kdl`                                                          | ✅ pull | gaps · 터치패드. settings.json 에 없고 **이 kdl 자체가 저장 위치**                         |
+| `niri/dms/colors.kdl`, `foot/dank-colors.ini`, ghostty `dankcolors`, gtk `dank-colors.css` … | ❌      | 배경화면에서 매번 재생성                                                                   |
+| `niri/dms/alttab.kdl` · `cursor.kdl`                                                         | ❌      | settings.json(`cornerRadius` · `cursorSettings`)에서 파생                                  |
+| `niri/dms/outputs.kdl`                                                                       | ❌      | 모니터마다 다르다                                                                          |
+| `niri/dms/windowrules.kdl` · `wpblur.kdl`                                                    | ❌      | 아래 참고                                                                                  |
+| `~/.local/state/DankMaterialShell/session.json`                                              | ❌      | 상태 (라이트 모드 여부 · 배경화면 경로 · 런처 기록)                                        |
 
 - [x] `link.sh --restore`: pull 항목만 저장소 → 시스템 1회 복사. 동일하면 `same`, 저장소에 없으면 `SKIP`,
       대상이 심링크면 `WARN` 후 건너뜀, 기존 파일은 `.pre-restore-<시각>` 백업. `--pull` 과 동시 사용 금지
@@ -193,6 +193,7 @@ DMS 가 쓰는 파일 분류 (실측):
 **증상**: 잠금(Ctrl+Cmd+Q) 후 덮개를 닫았다 열면 가끔 비밀번호를 쳐도 안 풀려 재부팅해야 했다.
 
 **조사**:
+
 - 잠금 화면은 SDDM 이 아니라 qylock 의 quickshell 잠금 프로그램이 SDDM 테마를 흉내 내는 것 (`SddmShim.qml`)
 - 10/21 16:35 잠금 → 21:28 재개 → 21:29 재부팅 사례: 그 사이 PAM 인증 실패 로그가 **0건**. 틀린 게 아니라 인증이 진행되지 않았다
 - `SddmShim.login()` 은 빈 비밀번호로도 `pam.start()` 를 부른다. PAM 이 `Password:` 를 묻는데 `pendingPassword` 가 빈 문자열이라
@@ -200,6 +201,7 @@ DMS 가 쓰는 파일 분류 (실측):
 - 덤: 잠글 때마다 DMS 도 자기 잠금을 시도해 niri 가 거절(`refusing lock as already locked`) — 두 잠금 프로그램의 경합
 
 **수정**:
+
 - [x] `linux/qylock/lockscreen-pam-hang.patch` — 빈 Enter 무시, 대기 중 PAM 이면 그 세션에 답함, 확인 중엔 결과를 기다림.
       하네스: 빈 Enter → 틀림 → 확인 중 연타 → 재시도 모두 `completed`, 멈춤 0. 실기기 테스트 창(`QS_TESTING=1`) · 실제 잠금 확인
 - [x] DMS 를 외부 잠금으로: `customPowerActionLock` = `lock.sh`, `lockBeforeSuspend` = true, 단축키는 `dms ipc call lock lock`.
@@ -210,6 +212,7 @@ DMS 가 쓰는 파일 분류 (실측):
       direnv)은 설치. 처음 설치 시나리오(임시 HOME)에서 잠금 화면이 현재 설치본과 동일, 재실행은 전 단계 skip
 
 **사고 기록**:
+
 - 패치 검증에 틀린 비밀번호 2번을 썼는데, 이어진 사용자 테스트의 1번과 합쳐 `pam_faillock`(3회 → 10분)에 걸렸다.
   비밀번호 검증 테스트는 틀린 시도 횟수를 센다 — 실계정으로는 하지 말 것 (SETUP §10-5)
 - 설치 시뮬레이션에서 qylock clone(영상 포함 1.2GB)을 `/tmp` 로 복사 → `/tmp` 는 **tmpfs(RAM)** 라 RAM 4GB 기기에서
@@ -258,9 +261,9 @@ helix 에는 markdown 포맷터가 없었고(`hx --health markdown` 의 formatte
 
 ## 결정 기록 (D)
 
-| # | 주제 | 결정 | 날짜 |
-|---|---|---|---|
-| D1 | pyright 진단 끄고 ruff 만 진단 / 완성·이동은 pyright | **(a) 채택.** `analysis.ignore = {"*"}` 유지, `typeCheckingMode` 삭제. 타입 에러는 안 보임을 인지 | 2026-09-08 |
-| D2 | toggleterm 제거, snacks.terminal 로 float·bottom·right | **`<C-\>` 채택.** `<leader>tt`/`to` 는 neotest 에 반환. float 인스턴스는 `count = 9` 로 분리 | 2026-09-08 |
-| D3 | tree-sitter CLI | **mason 것 + PATH 선행 추가 채택.** brew 는 `tree-sitter`(라이브러리, nvim 링크 파손) / `tree-sitter-cli`(Intel 맥에서 llvm+rust 의존) 둘 다 부적합 | 2026-09-08 |
-| D4 | rust-analyzer 출처 | **rustup 컴포넌트 채택.** mason 은 PATH 앞에 끼어들어 rustup 것을 가리므로 설치본까지 제거 | 2026-09-08 |
+| #   | 주제                                                   | 결정                                                                                                                                                | 날짜       |
+| --- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| D1  | pyright 진단 끄고 ruff 만 진단 / 완성·이동은 pyright   | **(a) 채택.** `analysis.ignore = {"*"}` 유지, `typeCheckingMode` 삭제. 타입 에러는 안 보임을 인지                                                   | 2026-09-08 |
+| D2  | toggleterm 제거, snacks.terminal 로 float·bottom·right | **`<C-\>` 채택.** `<leader>tt`/`to` 는 neotest 에 반환. float 인스턴스는 `count = 9` 로 분리                                                        | 2026-09-08 |
+| D3  | tree-sitter CLI                                        | **mason 것 + PATH 선행 추가 채택.** brew 는 `tree-sitter`(라이브러리, nvim 링크 파손) / `tree-sitter-cli`(Intel 맥에서 llvm+rust 의존) 둘 다 부적합 | 2026-09-08 |
+| D4  | rust-analyzer 출처                                     | **rustup 컴포넌트 채택.** mason 은 PATH 앞에 끼어들어 rustup 것을 가리므로 설치본까지 제거                                                          | 2026-09-08 |
