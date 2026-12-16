@@ -195,6 +195,8 @@ nvim                      플러그인 자동 설치 (lazy.nvim bootstrap). 끝�
   - 글자색에 따라 바뀌는 커서(helix 모양): ghostty 의 `cursor-invert-fg-bg` 기능. foot 의 커서는 고정 두 색뿐이고,
     지금은 DMS 의 `dank-colors.ini` 가 `cursor = fff8f6 715952`(Material primary)로 정한다.
     helix 는 커서를 직접 그려 어느 터미널에서나 그 모양이지만, nvim 은 터미널 커서를 쓴다
+  - 커서 꼬리: ghostty 의 `custom-shader`(`ghostty/shaders/cursor_smear.glsl`). foot 에는 셰이더가 없어서
+    foot 안의 nvim 은 smear-cursor 가 대신 그린다(`TERM_PROGRAM` 이 ghostty 가 아닐 때만 켜짐)
 - **ghostty 단축키 (linux, `ghostty/config.arch`)** — Super = Cmd. Super 조합은 niri 가 먼저 가져가므로 niri 에서 빈 키만 쓴다
 
   | 키                                           | 동작                                       |
