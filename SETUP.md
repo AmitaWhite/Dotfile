@@ -197,6 +197,8 @@ nvim                      플러그인 자동 설치 (lazy.nvim bootstrap). 끝�
     helix 는 커서를 직접 그려 어느 터미널에서나 그 모양이지만, nvim 은 터미널 커서를 쓴다
   - 커서 꼬리: ghostty 의 `custom-shader`(`ghostty/shaders/cursor_smear.glsl`). foot 에는 셰이더가 없어서
     foot 안의 nvim 은 smear-cursor 가 대신 그린다(`TERM_PROGRAM` 이 ghostty 가 아닐 때만 켜짐)
+  - 커서 깜빡임: 늘 두꺼운 블록이고 fish 프롬프트와 nvim insert, 명령줄에서만 깜빡인다. 깜빡임은 프로그램이
+    DECSCUSR 로 요청하므로(fish `cursor_blink_at_prompt`, nvim `guicursor`) foot 에서도 같다. helix 는 커서를 직접 그려 블록이지만 깜빡이지 않는다
 - **ghostty 단축키 (linux, `ghostty/config.arch`)** — Super = Cmd. Super 조합은 niri 가 먼저 가져가므로 niri 에서 빈 키만 쓴다
 
   | 키                                           | 동작                                       |

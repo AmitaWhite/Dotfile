@@ -13,8 +13,9 @@ display-inlay-hints = true
 [editor.soft-wrap]
 enable=true
 
+# 커서는 모든 모드에서 두꺼운 블록 (ghostty, nvim 과 같다). helix 는 커서를 직접 그려 깜빡이지는 않는다
 [editor.cursor-shape]
-insert = "bar"
+insert = "block"
 
 [keys.insert]
 j = { k = "normal_mode"}
