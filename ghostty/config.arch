@@ -34,6 +34,10 @@ quit-after-last-window-closed = false
 # 커서를 그 밑 글자 색의 반전으로 그린다 (helix 의 ui.cursor = reversed 와 같은 모양)
 cursor-invert-fg-bg = true
 
+# 커서가 한 줄 넘게 움직이면 지나간 길에 잠깐 꼬리를 그린다 (zed 의 커서 애니메이션 비슷하게). 셰이더는 ghostty/shaders/
+# 터미널 커서에 그리니 nvim · helix · 셸 어디서나 같다. nvim 의 smear-cursor 는 ghostty 안에선 꺼 둔다(두 겹 방지)
+custom-shader = ~/.config/ghostty/shaders/cursor_smear.glsl
+
 ## -- new split keybind to Set up like as Mac Ghostty default (cmd+d , cmd+shift+d)
 keybind = ctrl+shift+o=unbind
 keybind = ctrl+shift+e=unbind
