@@ -44,6 +44,15 @@ if status is-interactive
     function mark_prompt_start --on-event fish_prompt
         echo -en "\e]133;A\e\\"
     end
+
+    # 프롬프트에서 입력을 기다리는 동안만 커서를 깜빡이는 블록으로(\e[1 q), 명령이 돌기 시작하면 멈춘 블록(\e[2 q).
+    # ghostty 기본 커서는 멈춘 블록이고 shell-integration 의 cursor 기능은 꺼 뒀다 (ghostty/config.*)
+    function cursor_blink_at_prompt --on-event fish_prompt
+        echo -en "\e[1 q"
+    end
+    function cursor_steady_on_exec --on-event fish_preexec
+        echo -en "\e[2 q"
+    end
 end
 
 # bun

@@ -38,3 +38,13 @@ vim.opt.list = false
 -- mason 은 lazy-load 라, 대시보드에서 바로 :TSUpdate 하거나 :Lazy sync 의 build 단계에서는
 -- 아직 PATH 에 없어 tree-sitter CLI 를 못 찾는다. (D3 — brew 의 tree-sitter-cli 는 Intel 맥에서 llvm+rust 를 끌어옴)
 vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
+
+-- 커서는 모든 모드에서 두꺼운 블록, 글자를 칠 수 있는 모드(insert · 명령줄)에서만 깜빡인다.
+-- 기본값과 다른 곳: insert 가 얇은 막대(ver25) 대신 블록, 명령줄(c)이 insert 쪽으로. replace(r)는 밑줄 그대로
+-- 터미널에선 blinkon/blinkoff 가 있으면 깜빡이는 블록(DECSCUSR 1)을 보낸다. 셸 프롬프트도 깜빡이는 블록이라(fish) 모양이 같다
+vim.opt.guicursor = {
+  "n-v-sm:block",
+  "i-c-ci-ve:block-blinkwait300-blinkon500-blinkoff500",
+  "r-cr-o:hor20",
+  "t:block-blinkon500-blinkoff500-TermCursor",
+}
