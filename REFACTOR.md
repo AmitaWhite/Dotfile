@@ -259,6 +259,17 @@ helix 에는 markdown 포맷터가 없었고(`hx --health markdown` 의 formatte
 
 - 처음엔 nvim 에서 dprint 가 에러 없이 아무것도 안 바꿨다. dprint 는 전역 설정으로 돌 때 실행한 폴더 밖의 파일은 포맷 대상에서 빼고 입력을 그대로 돌려준다. conform 은 프로젝트 dprint.json 이 없으면 nvim 의 현재 폴더에서 실행해서, 그 밖의 파일이 조용히 안 바뀌었다. 파일이 있는 폴더에서 실행하도록 `cwd` 를 바꿨다 (`conform.lua`). helix 는 확장자만 넘겨서(`--stdin md`) 이 규칙을 타지 않는다
 
+## Phase 12 — 맥에서 ls 가 안 되던 것 (2026-12-20)
+
+맥 fish 에서 `ls` 가 안 됐다. `ls` 는 `eza` 로 alias 돼 있는데(`fish/mac/config.fish`), eza 가 실행되자마자 `libgit2.1.9.dylib` 을 못 찾고 끝났다. `cat` 이 abbr 로 가는 bat 도 같은 이유로 안 됐다.
+
+- 원인: 2026-11-08 에 eza, bat 을 brew 판에서 `cargo install` 판으로 옮겼다. 그때 brew 에 libgit2 가 남아 있어서 cargo 가 그걸 동적으로 붙였고, 그 뒤 brew 정리로 libgit2 가 지워졌다
+- [x] eza: `cargo install eza --locked --features vendored-libgit2 --force`. libgit2 를 실행 파일 안에 넣는다
+- [x] bat: 0.26.1 → 0.27.0. 새 버전은 git 기능에 libgit2 대신 순수 Rust 인 gix 를 써서 C 라이브러리가 필요 없다
+- [x] 확인: 두 실행 파일이 시스템 라이브러리만 붙인다(`otool -L`). 대화형 fish 에서 `ls`, `bat` 정상
+- [x] TOOLS.md 머리말에 이 함정을 적고, eza 설치 표기를 `c:eza --features vendored-libgit2` 로
+- 남은 위험: `rg`(pcre2 기능)와 `fnm` 은 아직 brew 의 pcre2, xz 를 동적으로 붙인다. brew 가 이 둘을 지우면 같은 일이 난다
+
 ## 결정 기록 (D)
 
 | #   | 주제                                                   | 결정                                                                                                                                                | 날짜       |
