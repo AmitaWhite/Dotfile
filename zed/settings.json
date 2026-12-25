@@ -1,0 +1,89 @@
+// Zed settings (맥, 리눅스 공용). ~/.config/zed/settings.json 으로 링크된다 (links.txt).
+// zed 가 설정 화면에서 바꾼 값을 저장할 때 링크를 따라가 이 파일에 쓴다(경로를 실제 파일로 풀어서 저장).
+// 그래서 어느 머신에서 바꾸든 이 파일이 바뀌니 git 으로 확인하고 커밋한다.
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "cursor_animation": {
+    "enabled": true,
+  },
+  "git": {
+    "date_format": "locale",
+  },
+  "proxy": "",
+  "helix_mode": false,
+  "buffer_font_weight": 400.0,
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "agent": {
+    "terminal_init_command": "",
+    "threads_sidebar": {
+      "position": "right",
+    },
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "git_panel": {
+    "dock": "right",
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)",
+  },
+  "project_panel": {
+    "dock": "left",
+    "bold_folder_labels": true,
+  },
+  "terminal": {
+    "toolbar": {
+      "breadcrumbs": true,
+    },
+  },
+  "inlay_hints": {
+    "enabled": true,
+    "show_value_hints": true,
+    "show_background": true,
+    "show_other_hints": true,
+    "show_type_hints": true,
+  },
+  "soft_wrap": "editor_width",
+  "vim": {
+    "use_smartcase_find": true,
+    "toggle_relative_line_numbers": true,
+  },
+  "which_key": {
+    "enabled": true,
+  },
+  "vim_mode": true,
+  "base_keymap": "VSCode",
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark",
+  },
+  "text_rendering_mode": "platform_default",
+  "tabs": {
+    "file_icons": false,
+    "git_status": true,
+  },
+  "title_bar": {
+    "open_menus_on_hover": false,
+    "show_menus": false,
+    "show_branch_status_icon": false,
+  },
+  "edit_predictions": { "mode": "subtle",
+                        "provider": "copilot" },
+  "code_lens": "on",
+  "minimap": { "show": "auto" },
+}

@@ -37,6 +37,7 @@ helix/       config.toml, languages.toml, themes/ (언어 서버는 nvim 의 mas
 fish/        mac/, linux/
 starship/    starship.toml
 dprint/      dprint.jsonc. markdown 포맷 설정 (nvim, helix 공용)
+zed/         settings.json(공용), keymap.mac.json, keymap.linux.json
 fastfetch/   config.jsonc (linux)
 linux/       niri, dms, foot, btop, qylock, matugen (linux 전용)
              matugen/templates: DMS 색으로 만드는 btop 테마, ghostty 탭 바, kime 설정

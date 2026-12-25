@@ -270,6 +270,18 @@ helix 에는 markdown 포맷터가 없었고(`hx --health markdown` 의 formatte
 - [x] TOOLS.md 머리말에 이 함정을 적고, eza 설치 표기를 `c:eza --features vendored-libgit2` 로
 - 남은 위험: `rg`(pcre2 기능)와 `fnm` 은 아직 brew 의 pcre2, xz 를 동적으로 붙인다. brew 가 이 둘을 지우면 같은 일이 난다
 
+## Phase 13 — zed 설정을 저장소로 (2026-12-26)
+
+- [x] `zed/settings.json`: 맥 설정을 그대로 옮겼다. 플랫폼에 따라 다른 값이 없어서 맥과 리눅스가 같이 쓴다(`all`)
+- [x] `zed/keymap.mac.json`: 맥 키맵 그대로
+- [x] `zed/keymap.linux.json`: 맥 키맵에서 `cmd` 를 쓰는 바인딩만 바꿨다. `ctrl-cmd-h/j/k/l`(탭을 옆 창으로) → `alt-shift-h/j/k/l`
+  - 리눅스 zed 는 `cmd` 를 Super 로 읽는다. `super-ctrl-hjkl` 은 niri 의 `Mod+Ctrl+H/J/K/L`(모니터 이동)과 겹친다
+  - `alt-hjkl` 은 zed 리눅스 기본 키맵의 copilot 제안 수락(`alt-l/k/j`)과, `ctrl-alt-hjkl` 은 기본 키맵 네 개와 겹친다
+  - `alt-shift-hjkl` 은 niri, DMS, zed 편집기 어디에도 없다. zed 의 `alt-shift-l` 은 온보딩 화면에서만 쓴다
+- [x] `links.txt` 에 `link` 모드로 추가. zed 는 설정을 저장할 때 경로를 실제 파일로 풀어서 쓰기 때문에(`canonicalize` 뒤 `atomic_write`, 키맵 편집기는 `std::fs::write`) 심링크가 깨지지 않는다. zed 소스(`crates/settings`, `crates/zed/src/zed/migrate.rs`, `crates/keymap_editor`)로 확인. DMS 처럼 `pull` 일 필요가 없다
+- 담지 않은 것: `settings_backup.json`(zed 가 만드는 백업), `prompts/`(프롬프트 라이브러리 데이터베이스), `conversations/`, `themes/`(비어 있음)
+- [ ] 리눅스에서 `link.sh` 를 돌리면 기존 `~/.config/zed/{settings,keymap}.json` 은 `.pre-link-*` 로 밀려난다. 리눅스에서 따로 바꿔 둔 값이 있으면 거기서 옮겨 올 것
+
 ## 결정 기록 (D)
 
 | #   | 주제                                                   | 결정                                                                                                                                                | 날짜       |

@@ -13,6 +13,7 @@ all    helix/languages.toml                     ~/.config/helix/languages.toml
 all    helix/themes/tokyonight.toml             ~/.config/helix/themes/tokyonight.toml
 all    starship/starship.toml                   ~/.config/starship.toml
 all    dprint/dprint.jsonc                      ~/.config/dprint/dprint.jsonc
+all    zed/settings.json                        ~/.config/zed/settings.json
 all    ghostty/shaders                          ~/.config/ghostty/shaders
 
 # ---- mac ----
@@ -20,9 +21,11 @@ mac    ghostty/config.mac                       ~/.config/ghostty/config
 mac    fish/mac/config.fish                     ~/.config/fish/config.fish
 mac    fish/mac/fish_plugins                    ~/.config/fish/fish_plugins
 mac    fish/mac/functions/fish_greeting.fish    ~/.config/fish/functions/fish_greeting.fish
+mac    zed/keymap.mac.json                      ~/.config/zed/keymap.json
 
 # ---- linux (Arch / CachyOS / WSL) ----
 linux  ghostty/config.arch                      ~/.config/ghostty/config
+linux  zed/keymap.linux.json                    ~/.config/zed/keymap.json
 linux  fish/linux/config.fish                   ~/.config/fish/config.fish
 linux  fish/linux/fish_plugins                  ~/.config/fish/fish_plugins
 linux  fish/linux/functions/fish_greeting.fish  ~/.config/fish/functions/fish_greeting.fish

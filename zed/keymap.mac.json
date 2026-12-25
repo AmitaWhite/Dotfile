@@ -1,0 +1,82 @@
+// Zed keymap (맥). ~/.config/zed/keymap.json 으로 링크된다 (links.txt).
+// 리눅스용은 keymap.linux.json. 둘의 차이는 cmd 를 쓰는 바인딩뿐이다.
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Editor && vim_mode==normal",
+    "bindings": { "space f": "file_finder::Toggle" },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "j k": "vim::NormalBefore",
+    },
+  },
+  {
+    "context": "Workspace",
+    "bindings": { "space e": "workspace::ToggleLeftDock" },
+  },
+  {
+    "context": "Workspace",
+    "unbind": { "ctrl-b": "workspace::ToggleLeftDock" },
+  },
+  { "bindings": { "ctrl-shift-g": "git_panel::Toggle" } },
+  {
+    "context": "(Editor && vim_mode==insert)",
+    "bindings": { "space": ["editor::HandleInput", " "] },
+  },
+  {
+    "context": "Terminal",
+    "bindings": { "space": ["editor::HandleInput", " "] },
+  },
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": { "space ,": "tab_switcher::ToggleAll" },
+  },
+  {
+    "context": "(VimControl && !menu)||(!Editor && !Terminal)",
+    "bindings": { "shift-l": "pane::ActivateNextItem" },
+  },
+  {
+    "context": "(VimControl && !menu)||(!Editor && !Terminal)",
+    "bindings": { "shift-h": "pane::ActivatePreviousItem" },
+  },
+  {
+    "context": "VimControl&&!menu",
+    "bindings": { "ctrl-w f": "workspace::ToggleZoom" },
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-cmd-l": [
+        "workspace::MoveItemToPaneInDirection",
+        { "direction": "right" },
+      ],
+      "ctrl-cmd-h": [
+        "workspace::MoveItemToPaneInDirection",
+        { "direction": "left" },
+      ],
+      "ctrl-cmd-j": [
+        "workspace::MoveItemToPaneInDirection",
+        { "direction": "down" },
+      ],
+      "ctrl-cmd-k": [
+        "workspace::MoveItemToPaneInDirection",
+        { "direction": "up" },
+      ],
+    },
+  },
+  {
+    "context": "Editor",
+    "bindings": { "shift-space": "editor::ShowCompletions" },
+  },
+  {
+    "context": "Editor",
+    "unbind": { "ctrl-space": "editor::ShowCompletions" },
+  },
+]
