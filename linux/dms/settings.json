@@ -53,8 +53,8 @@
         "systemTray"
       ],
       "spacing": 4,
-      "innerPadding": -1,
-      "barInsetPadding": -1,
+      "innerPadding": -4,
+      "barInsetPadding": 5,
       "barLengthPadding": 0,
       "bottomGap": 0,
       "attachToScreenEdge": false,
@@ -65,7 +65,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 7,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -102,10 +102,10 @@
       "island": true,
       "islandFloating": true,
       "islandUseOverlayLayer": false,
-      "islandCompactThickness": 28,
+      "islandCompactThickness": 31,
       "islandOuterGap": 3,
       "islandHomeCompactTight": true,
-      "islandBatteryStyle": "solid",
+      "islandBatteryStyle": "duo",
       "islandSatelliteBackground": false,
       "islandSatellitesEnabled": true,
       "islandSatellitePosition": "edges",
@@ -142,7 +142,9 @@
       ],
       "islandHighContrast": false,
       "followInterfaceStyle": true,
-      "widgetFollowInterfaceStyle": true
+      "widgetFollowInterfaceStyle": true,
+      "islandHomeStatusContent": "battery",
+      "widgetStyle": "pills"
     }
   ],
   "builtInPluginSettings": {
@@ -159,7 +161,7 @@
       "trigger": "qrg"
     }
   },
-  "configVersion": 42,
+  "configVersion": 52,
   "radiusStrength": 38,
   "dockConfigs": [
     {
@@ -179,6 +181,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -186,10 +189,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -289,7 +294,31 @@
       "w": 1,
       "h": 1,
       "col": 4,
-      "row": 3
+      "row": 3,
+      "instanceId": "sysmon-5",
+      "config": {
+        "layout": "bars",
+        "style": "icon",
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": false,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "id": "battery",
@@ -300,5 +329,6 @@
     }
   ],
   "matugenSmartMode": true,
-  "matugenSpec": "2025"
+  "matugenSpec": "2025",
+  "motionDuration": 0
 }
