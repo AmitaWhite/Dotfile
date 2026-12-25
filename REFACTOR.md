@@ -163,14 +163,15 @@ DMS 가 쓰는 파일 분류 (실측):
 
 | 파일                                                                                         | 담는가  | 이유                                                                                       |
 | -------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------ |
-| `DankMaterialShell/settings.json` · `plugin_settings.json`                                   | ✅ pull | 내가 고른 값. 바 · 런처 · 스킴 · 커서 …                                                    |
+| `dms/settings.json` · `plugin_settings.json`                                                 | ✅ pull | 내가 고른 값. 바 · 런처 · 스킴 · 커서 …                                                    |
 | `niri/dms/binds.kdl`                                                                         | ✅ pull | 키바인드 전부. `config.kdl` 엔 `binds {}` 가 없다 (→ niri 단독 실행 불가, DMS 전제로 결정) |
 | `niri/dms/layout.kdl` · `input.kdl`                                                          | ✅ pull | gaps · 터치패드. settings.json 에 없고 **이 kdl 자체가 저장 위치**                         |
 | `niri/dms/colors.kdl`, `foot/dank-colors.ini`, ghostty `dankcolors`, gtk `dank-colors.css` … | ❌      | 배경화면에서 매번 재생성                                                                   |
 | `niri/dms/alttab.kdl` · `cursor.kdl`                                                         | ❌      | settings.json(`cornerRadius` · `cursorSettings`)에서 파생                                  |
+| `niri/dms/animations.kdl` · `binds-next.kdl`                                                 | ❌      | 2026-12 확인. 앞은 settings.json 에서 파생, 뒤는 DMS 가 niri 버전에 맞춰 다시 쓴다         |
 | `niri/dms/outputs.kdl`                                                                       | ❌      | 모니터마다 다르다                                                                          |
 | `niri/dms/windowrules.kdl` · `wpblur.kdl`                                                    | ❌      | 아래 참고                                                                                  |
-| `~/.local/state/DankMaterialShell/session.json`                                              | ❌      | 상태 (라이트 모드 여부 · 배경화면 경로 · 런처 기록)                                        |
+| `~/.local/state/dms/session.json`                                                            | ❌      | 상태 (라이트 모드 여부 · 배경화면 경로 · 런처 기록)                                        |
 
 - [x] `link.sh --restore`: pull 항목만 저장소 → 시스템 1회 복사. 동일하면 `same`, 저장소에 없으면 `SKIP`,
       대상이 심링크면 `WARN` 후 건너뜀, 기존 파일은 `.pre-restore-<시각>` 백업. `--pull` 과 동시 사용 금지
@@ -278,6 +279,7 @@ helix 에는 markdown 포맷터가 없었고(`hx --health markdown` 의 formatte
   - 리눅스 zed 는 `cmd` 를 Super 로 읽는다. `super-ctrl-hjkl` 은 niri 의 `Mod+Ctrl+H/J/K/L`(모니터 이동)과 겹친다
   - `alt-hjkl` 은 zed 리눅스 기본 키맵의 copilot 제안 수락(`alt-l/k/j`)과, `ctrl-alt-hjkl` 은 기본 키맵 네 개와 겹친다
   - `alt-shift-hjkl` 은 niri, DMS, zed 편집기 어디에도 없다. zed 의 `alt-shift-l` 은 온보딩 화면에서만 쓴다
+  - 같은 날 `ctrl-super-h/j/k/l` 로 되돌렸다. nvim 의 버퍼 옮기기도 같은 키를 쓰게 되어 niri 의 `Mod+Ctrl+H/J/K/L` 을 비웠고, 겹칠 것이 없어졌다. 맥, 리눅스, nvim, zed 가 모두 같은 자리
 - [x] `links.txt` 에 `link` 모드로 추가. zed 는 설정을 저장할 때 경로를 실제 파일로 풀어서 쓰기 때문에(`canonicalize` 뒤 `atomic_write`, 키맵 편집기는 `std::fs::write`) 심링크가 깨지지 않는다. zed 소스(`crates/settings`, `crates/zed/src/zed/migrate.rs`, `crates/keymap_editor`)로 확인. DMS 처럼 `pull` 일 필요가 없다
 - 담지 않은 것: `settings_backup.json`(zed 가 만드는 백업), `prompts/`(프롬프트 라이브러리 데이터베이스), `conversations/`, `themes/`(비어 있음)
 - [ ] 리눅스에서 `link.sh` 를 돌리면 기존 `~/.config/zed/{settings,keymap}.json` 은 `.pre-link-*` 로 밀려난다. 리눅스에서 따로 바꿔 둔 값이 있으면 거기서 옮겨 올 것

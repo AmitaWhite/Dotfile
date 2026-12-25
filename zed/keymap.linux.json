@@ -1,12 +1,9 @@
 // Zed keymap (리눅스). ~/.config/zed/keymap.json 으로 링크된다 (links.txt).
 // keymap.mac.json 과 같고, cmd 를 쓰는 바인딩만 바꿨다.
 //
-// 리눅스 zed 는 cmd 를 Super 로 읽는데, niri 가 Super 조합을 거의 다 쓴다.
-// 맥의 ctrl-cmd-h/j/k/l(탭을 옆 창으로 옮기기)은 alt-shift-h/j/k/l 로 옮겼다. 고른 이유:
-//   super-ctrl-hjkl : niri 의 Mod+Ctrl+H/J/K/L(모니터 이동)과 겹친다
-//   alt-hjkl        : zed 리눅스 기본 키맵의 copilot 제안 수락(alt-l/k/j)과 겹친다
-//   ctrl-alt-hjkl   : zed 리눅스 기본 키맵이 넷 다 쓴다 (단어 지우기, 사이드바, lsp 메뉴 등)
-//   alt-shift-hjkl  : niri, DMS, zed 편집기 어디에도 없다 (zed 의 alt-shift-l 은 온보딩 화면에서만)
+// 리눅스 zed 는 cmd 를 Super 로 읽는다. 맥의 ctrl-cmd-h/j/k/l(탭을 옆 창으로 옮기기)과 같은 자리인 ctrl-super-h/j/k/l 을 쓴다.
+// nvim 의 버퍼 옮기기(<C-D-hjkl>)와도 같은 키다. niri 가 Mod+Ctrl+H/J/K/L 을 잡으면 앱까지 오지 않으므로
+// linux/niri/dms/binds.kdl 에서 비워 두어야 한다.
 //
 // For information on binding keys, see the Zed
 // documentation: https://zed.dev/docs/key-bindings
@@ -60,19 +57,19 @@
   {
     "context": "Editor",
     "bindings": {
-      "alt-shift-l": [
+      "ctrl-super-l": [
         "workspace::MoveItemToPaneInDirection",
         { "direction": "right" },
       ],
-      "alt-shift-h": [
+      "ctrl-super-h": [
         "workspace::MoveItemToPaneInDirection",
         { "direction": "left" },
       ],
-      "alt-shift-j": [
+      "ctrl-super-j": [
         "workspace::MoveItemToPaneInDirection",
         { "direction": "down" },
       ],
-      "alt-shift-k": [
+      "ctrl-super-k": [
         "workspace::MoveItemToPaneInDirection",
         { "direction": "up" },
       ],
