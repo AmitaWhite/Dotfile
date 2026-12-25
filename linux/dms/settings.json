@@ -330,5 +330,6 @@
   ],
   "matugenSmartMode": true,
   "matugenSpec": "2025",
-  "motionDuration": 0
+  "motionDuration": 0,
+  "reduceMotion": false
 }

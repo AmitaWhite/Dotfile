@@ -66,7 +66,7 @@ dms restart                               # 실행 중인 DMS 가 메모리의 �
 ```
 
 복원 대상 (`links.txt` 의 `pull`): niri `config.kdl`, `dms/binds.kdl` · `layout.kdl` · `input.kdl`, DMS `settings.json` · `plugin_settings.json` · `plugins.lock.json`.
-DMS **플러그인**(지금은 Wallpaper Carousel)은 lock 파일만으론 안 깔린다 — `dms plugins restore ~/.config/DankMaterialShell/plugins.lock.json`
+DMS **플러그인**(지금은 Wallpaper Carousel)은 lock 파일만으론 안 깔린다 — `dms plugins restore ~/.config/dms/plugins.lock.json`
 (setup.sh `restore` 단계가 한다. 플러그인을 새로 깔거나 지운 뒤엔 `dms plugins lock` → `--pull` 로 lock 을 갱신해 커밋)
 색(`colors.kdl`, `dank-colors.ini`, ghostty `dankcolors` …)은 배경화면에서 다시 생성되므로 담지 않는다.
 `outputs.kdl` 은 모니터마다 달라 담지 않는다 — DMS 디스플레이 설정에서 새로 잡는다.
@@ -245,7 +245,8 @@ MacBook Air 2014 에서 쓰는 구성. 순서가 중요하다 — DMS 가 기본
 ```
 
 DankMaterialShell(DMS)은 2026-11에 Dux Shell(duxlabs-dev)로 이름이 바뀌었다. pacman 패키지는 `dux-shell`이 `dms-shell`을 대신한다.
-명령(`dms`), 서비스(`dms.service`), 설정 폴더(`~/.config/DankMaterialShell`, `~/.config/niri/dms`)는 그대로라 이 문서의 DMS 는 Dux Shell 로 읽으면 된다.
+명령(`dms`), 서비스(`dms.service`), niri 쪽 폴더(`~/.config/niri/dms`)는 그대로라 이 문서의 DMS 는 Dux Shell 로 읽으면 된다.
+설정 폴더는 `~/.config/dms`로, 상태 폴더는 `~/.local/state/dms`로 옮겨졌다. 전부터 쓰던 머신에는 옛 이름 `DankMaterialShell`이 심링크로 남아 있다.
 `dms migrate dux`는 Debian, openSUSE 의 패키지 저장소를 옮기는 명령이라 CachyOS 에서는 필요 없다.
 
 `setup.sh` 가 하는 일 (단계 이름으로 골라 돌릴 수 있다: `setup.sh qylock`). 여러 번 돌려도 이미 된 단계는 건너뛴다.

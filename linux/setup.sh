@@ -126,7 +126,7 @@ step_restore() {
   fi
 
   # 플러그인: lock 파일은 위에서 돌아오지만 플러그인 자체는 설치해야 한다 (이미 있으면 그대로 둔다)
-  local lock="$HOME/.config/DankMaterialShell/plugins.lock.json"
+  local lock="$HOME/.config/dms/plugins.lock.json"
   if [ -f "$lock" ] && command -v dms >/dev/null; then
     printf '   $ dms plugins restore %s\n' "$lock"
     [ "$dry" = 1 ] || dms plugins restore "$lock" 2>/dev/null | tail -1
