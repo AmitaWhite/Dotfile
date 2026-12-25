@@ -35,3 +35,36 @@ keymap.set({ "n", "t" }, "<C-\\>", function()
     },
   })
 end, { desc = "Terminal (Float)" })
+
+-- 지금 버퍼를 옆 분할 창으로 옮긴다. Zed 의 workspace::MoveItemToPaneInDirection 과 같은 키
+-- (맥 Ctrl+Cmd+hjkl, 리눅스 Ctrl+Super+hjkl — nvim 은 Cmd/Super 를 D 로 쓴다).
+-- 그쪽에 창이 없으면 새로 나눈다. 옮긴 뒤 커서도 따라간다.
+-- 원래 창은 그 창에서 직전에 보던 버퍼(#)로 돌아가고, 그런 버퍼가 없으면 닫는다 (Zed 에서 빈 창이 닫히듯).
+-- 창 사이 포커스 이동은 LazyVim 기본 Ctrl+hjkl 그대로.
+-- ghostty 가 kitty 키보드 방식으로 Super 를 실어 보내야 하고, 리눅스는 niri 가 이 키를 먼저 잡으면 안 된다
+local function move_buffer(dir)
+  local src = vim.api.nvim_get_current_win()
+  local buf = vim.api.nvim_get_current_buf()
+  local alt = vim.fn.bufnr("#")
+
+  local target = vim.fn.win_getid(vim.fn.winnr(dir))
+  if target == src then
+    local split = { h = "leftabove vsplit", l = "rightbelow vsplit", k = "leftabove split", j = "rightbelow split" }
+    vim.cmd(split[dir])
+    target = vim.api.nvim_get_current_win()
+  end
+  vim.api.nvim_win_set_buf(target, buf)
+
+  if alt > 0 and alt ~= buf and vim.fn.buflisted(alt) == 1 then
+    vim.api.nvim_win_set_buf(src, alt)
+  elseif #vim.api.nvim_tabpage_list_wins(0) > 1 then
+    vim.api.nvim_win_close(src, false)
+  end
+  vim.api.nvim_set_current_win(target)
+end
+
+for key, name in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
+  keymap.set("n", "<C-D-" .. key .. ">", function()
+    move_buffer(key)
+  end, { desc = "Move Buffer to " .. name .. " Split" })
+end
