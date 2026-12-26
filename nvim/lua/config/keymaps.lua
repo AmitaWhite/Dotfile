@@ -68,3 +68,8 @@ for key, name in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
     move_buffer(key)
   end, { desc = "Move Buffer to " .. name .. " Split" })
 end
+
+-- 지금 창을 잠깐 화면 가득 크게 보고, 한 번 더 누르면 원래 분할로 돌아온다. Zed 의 ctrl-w f (workspace::ToggleZoom) 와 같은 키.
+-- LazyVim 기본 <leader>wm · <leader>uZ 와 같은 동작이다.
+-- nvim 기본 <C-w>f (커서 아래 파일을 새 분할로 열기)는 덮어쓴다. 필요하면 <C-w><C-f> 는 그대로 남아 있다
+Snacks.toggle.zoom():map("<C-w>f")
