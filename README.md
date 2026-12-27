@@ -81,6 +81,7 @@ lua/plugins/*.lua         플러그인별 설정 (파일 하나에 플러그인 
   lsp.lua                 LSP 서버 설정. extras 가 안 다루는 서버와 기본값을 바꾼 것만
   conform.lua             JS/TS 포맷터를 프로젝트에 따라 하나만 (prettier 또는 biome)
 lua/util/jslint.lua       JS/TS 프로젝트가 eslint 를 쓰는지 biome 을 쓰는지 판단 (lsp.lua, conform.lua 가 같이 씀)
+lua/util/filebar.lua      열어 둔 파일 이름을 상태줄과 창 위(winbar)에 그린다 (lualine.lua 가 씀)
 ```
 
 옵션, 키맵, 자동명령은 LazyVim이 `VeryLazy` 시점에 불러온다.
@@ -146,6 +147,7 @@ mason이 자동으로 까는 것은 `stylua`, `shellcheck`, `shfmt`, `lemminx`. 
 - 창 테두리는 `options.lua`의 `vim.opt.winborder` 하나로 정한다. noice와 lazy 창은 이 옵션을 안 따라서 따로 설정했다
 - 다크/라이트: nvim이 터미널 배경색을 보고 `tokyonight-day`나 `tokyonight-night`를 고른다. nvim을 켜둔 채 OS 테마를 바꾸면 터미널 창을 다시 클릭할 때 따라온다(`autocmds.lua`). 터미널도 OS 테마를 따라가게 해둬야 하는데, 리눅스는 DMS가 foot과 ghostty 색을 만들어 주고, 맥 ghostty는 `theme = light:TokyoNight Day,dark:TokyoNight Night`로 해뒀다. 왜 이렇게 했는지는 REFACTOR.md에 있다
 - 색 테마는 tokyonight에 `transparent = true`
+- 위쪽 버퍼라인은 껐다. 열어 둔 파일은 상태줄에 나오고(지금 파일만 또렷하게), 창을 나누면 창마다 맨 윗줄에 파일 이름이, 탭이 둘 이상이면 상태줄 오른쪽에 탭 번호가 나온다(`lua/util/filebar.lua`)
 - Markdown: 포맷은 dprint가 한다(LazyVim 기본인 prettier 대신). 설정은 `dprint/dprint.jsonc` 하나이고 `~/.config/dprint`에 링크해서 helix도 같은 설정을 쓴다. 저장할 때 dprint 다음에 markdownlint가 돈다
 - 맞춤법 검사는 영어만 한다(`spelllang = en,cjk`로 한글 제외). markdownlint는 `nvim/.markdownlint-cli2.yaml`에서 줄 길이, 빈 줄, HTML 같은 스타일 규칙을 끄고 쓴다
 

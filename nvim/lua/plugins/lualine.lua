@@ -2,7 +2,10 @@
 -- ghostty 가 반투명 + blur 라 글자 뒤에 칠한 띠가 지저분해 보여서 (cursorline · 들여쓰기 가이드를 끈 것과 같은 이유)
 -- LazyVim 기본 lualine 의 색 블록 · 화살표 · 시계 · 업데이트 수 · git 변경 수 · 파일 아이콘 · % 위치를 뺐다.
 --
---   NOR   nvim/lua/plugins/lualine.lua ●                ● 2  ● 1   main   42:17  🌙
+--   NOR   A.java  B.java ●  C.java                      ● 2  ● 1   main   42:17  🌙
+--
+-- 가운데는 열어 둔 버퍼 전체이고 지금 파일만 또렷하다. 위쪽 버퍼라인을 없애고 여기로 옮겼다 (util/filebar.lua).
+-- 폴더까지 보려면 Ctrl+G
 --
 -- 색은 tokyonight 팔레트에서 직접 고른다. 흐린 글씨는 night 에선 comment, day 에선 한 단계 진한 fg_dark
 -- (day 의 comment 는 밝게 블러된 배경 위에서 잘 안 읽힌다). OS 테마가 바뀌어 colorscheme 이 다시 불리면 같이 바뀐다.
@@ -71,20 +74,9 @@ local function set_highlights()
   -- lualine 이 덮지 않는 틈(창 사이 등)에도 띠가 남지 않게
   set(0, "StatusLine", { fg = c.fg, bg = "NONE" })
   set(0, "StatusLineNC", { fg = c.fg_gutter, bg = "NONE" })
-end
-
--- 경로를 폴더(흐리게)와 파일 이름(또렷하게)으로 나눈다. 현재 폴더 기준, 길면 앞 폴더 하나 … 마지막 둘
-local function split_path()
-  local path = vim.fn.expand("%:~:.")
-  if path == "" then
-    return "", ""
-  end
-  local parts = vim.split(path, "/", { plain = true })
-  local name = table.remove(parts)
-  if #parts > 3 then
-    parts = { parts[1], "…", parts[#parts - 1], parts[#parts] }
-  end
-  return #parts > 0 and table.concat(parts, "/") .. "/" or "", name
+  -- 창 위 파일 이름 줄 (util/filebar.lua)
+  set(0, "WinBar", { fg = c.fg, bg = "NONE" })
+  set(0, "WinBarNC", { fg = c.fg_gutter, bg = "NONE" })
 end
 
 local function wide()
@@ -99,6 +91,7 @@ return {
       group = vim.api.nvim_create_augroup("lualine_minimal", { clear = true }),
       callback = set_highlights,
     })
+    require("util.filebar").setup_winbar()
 
     -- 모든 칸의 배경을 비운 테마. 글자색은 칸마다 color 로 준다
     local clear = { a = { bg = "NONE" }, b = { bg = "NONE" }, c = { bg = "NONE" } }
@@ -118,32 +111,11 @@ return {
         { mode_abbr, color = mode_hl, padding = { left = 1, right = 2 } },
         {
           function()
-            return (split_path())
+            -- 왼쪽 모드와 오른쪽(진단, 브랜치, 위치) 자리를 뺀 폭
+            return require("util.filebar").buffers(vim.o.columns - (wide() and 50 or 32) - 2 * vim.fn.tabpagenr("$"))
           end,
           color = "LualineDim",
           padding = 0,
-        },
-        {
-          function()
-            local _, name = split_path()
-            return name
-          end,
-          color = "LualineText",
-          padding = 0,
-        },
-        {
-          function()
-            return vim.bo.modified and "●" or ""
-          end,
-          color = "LualineDim",
-          padding = { left = 1, right = 0 },
-        },
-        {
-          function()
-            return (vim.bo.readonly or not vim.bo.modifiable) and "[readonly]" or ""
-          end,
-          color = "LualineDim",
-          padding = { left = 1, right = 0 },
         },
       },
       lualine_x = {
@@ -205,6 +177,13 @@ return {
         -- 좁은 창에선 브랜치부터 숨긴다
         { "branch", icon = "", color = "LualineDim", cond = wide, padding = { left = 1, right = 2 } },
         { "location", fmt = vim.trim, color = "LualineText", padding = { left = 0, right = 2 } },
+        {
+          function()
+            return require("util.filebar").tabs()
+          end,
+          color = "LualineDim",
+          padding = { left = 0, right = 2 },
+        },
         {
           function()
             return "🌙"

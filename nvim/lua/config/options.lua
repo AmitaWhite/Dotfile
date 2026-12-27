@@ -48,3 +48,15 @@ vim.opt.guicursor = {
   "r-cr-o:hor20",
   "t:block-blinkon500-blinkoff500-TermCursor",
 }
+
+-- 위쪽 탭 줄을 그리지 않는다. 탭 번호는 상태줄에 있다 (util/filebar.lua).
+-- 시작 화면(snacks dashboard)과 lualine 이 처음 값을 기억했다가 되돌리므로, 그보다 먼저 읽히는 여기에 둔다
+vim.opt.showtabline = 0
+-- 탭이 둘 이상일 때 저장한 세션에는 그때의 showtabline 값이 들어 있어, 복원하면(<leader>qs) 다시 켜진다
+vim.api.nvim_create_autocmd("SessionLoadPost", {
+  group = vim.api.nvim_create_augroup("my_no_tabline", { clear = true }),
+  desc = "세션 복원 뒤에도 탭 줄을 끈다",
+  callback = function()
+    vim.o.showtabline = 0
+  end,
+})
