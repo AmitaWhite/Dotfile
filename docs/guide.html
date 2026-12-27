@@ -160,6 +160,36 @@
   footer button { font: inherit; font-size: 0.85rem; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; align-self: flex-start; }
   footer button:hover { background: var(--accent-soft); }
 
+  table.todo td:first-child { white-space: normal; width: 38%; }
+  table.todo td:nth-child(2) { width: 27%; }
+  .trap > span, .tip > span { min-width: 0; }
+  code { overflow-wrap: anywhere; }
+  ol.steps label > span { min-width: 0; }
+  section.wf > h3 { margin-top: 0.6rem; }
+
+  /* ---- 키 연습 ---- */
+  .drill { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.15rem 1.1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+  .drill-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+  .drill-top h3 { display: flex; gap: 0.5rem; align-items: baseline; }
+  .drill-top .eyebrow { color: var(--accent); }
+  .drill-score { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .drill-groups, .drill-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .drill button { font: inherit; font-size: 0.85rem; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.75rem; cursor: pointer; }
+  .drill button:hover { background: var(--accent-soft); }
+  .drill button[aria-pressed="true"] { border-color: var(--accent); color: var(--fg-strong); background: var(--accent-soft); font-weight: 600; }
+  .drill button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .drill-pad { background: var(--bg); border: 2px dashed var(--line); border-radius: 8px; padding: 1.1rem 1rem; min-height: 9.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; text-align: center; cursor: pointer; }
+  .drill-pad:focus { outline: none; border: 2px solid var(--accent); }
+  .drill-q { font-size: 1.1rem; font-weight: 600; color: var(--fg-strong); text-wrap: balance; }
+  .drill-keys { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; min-height: 2rem; }
+  .drill-keys kbd { font-size: 1rem; padding: 0.15em 0.6em; }
+  .drill-keys kbd.blank { color: transparent; border-style: dashed; background: none; }
+  .drill-keys kbd.hint { color: var(--warn); }
+  .drill-keys kbd.ok { color: var(--ok); }
+  .drill-msg { font-size: 0.88rem; color: var(--muted); min-height: 1.5em; }
+  .drill-msg.good { color: var(--ok); }
+  .drill-msg.bad { color: var(--warn); }
+
   @media (max-width: 860px) {
     .shell { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.25rem 1rem 4rem; }
     nav.toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 0.25rem; }
@@ -173,7 +203,14 @@
 
 <div class="shell">
 <nav class="toc" aria-label="워크플로 목차">
-  <span class="eyebrow">매일 쓰는 것</span>
+  <span class="eyebrow">내 작업</span>
+  <a href="#core"><span class="n">A</span>자주 쓰는 키<span class="p" data-p="core"></span></a>
+  <a href="#drill"><span class="n">B</span>which-key 익히기<span class="p" id="drill-nav"></span></a>
+  <a href="#spring"><span class="n">C</span>Spring Boot (Java)<span class="p" data-p="spring"></span></a>
+  <a href="#react"><span class="n">D</span>React (TSX)<span class="p" data-p="react"></span></a>
+  <a href="#rust"><span class="n">E</span>Rust<span class="p" data-p="rust"></span></a>
+  <div class="divider"></div>
+  <span class="eyebrow">기능별로 자세히</span>
   <a href="#s1"><span class="n">01</span>시작하기<span class="p" data-p="s1"></span></a>
   <a href="#s2"><span class="n">02</span>파일 · 버퍼 탐색<span class="p" data-p="s2"></span></a>
   <a href="#s3"><span class="n">03</span>검색 · 치환 · 점프<span class="p" data-p="s3"></span></a>
@@ -203,12 +240,232 @@
     <span>키를 누르고 잠깐 기다리면 which-key 가 다음 후보를 보여준다</span>
   </div>
   <div class="path">
-    <a href="#s1"><span class="eyebrow">첫날</span><b>01 → 02 → 03</b><small>나가기·찾기·이동만 되면 산다</small></a>
-    <a href="#s4"><span class="eyebrow">첫 주</span><b>04 → 05 → 06</b><small>편집·LSP·진단 — 코드 작업의 8할</small></a>
-    <a href="#s7"><span class="eyebrow">둘째 주</span><b>07 → 08 → 13</b><small>Git·터미널·UI 를 nvim 안에서</small></a>
-    <a href="#s9"><span class="eyebrow">프로젝트 생기면</span><b>09 → 10 → 11</b><small>테스트·디버깅·DB</small></a>
+    <a href="#core"><span class="eyebrow">먼저</span><b>A 자주 쓰는 키</b><small>정의, 참조, 아웃라인, 찾기, 바꾸기</small></a>
+    <a href="#drill"><span class="eyebrow">하루 5분</span><b>B which-key 익히기</b><small>직접 눌러 보며 외우기</small></a>
+    <a href="#spring"><span class="eyebrow">주로</span><b>C Spring Boot</b><small>코드 생성, 흐름 추적, 테스트</small></a>
+    <a href="#react"><span class="eyebrow">가끔</span><b>D React · E Rust</b><small>그 언어에만 있는 키</small></a>
   </div>
 </header>
+
+<!-- ============================================================ -->
+<section class="wf" id="core">
+  <div class="head"><span class="n">A</span><h2>자주 쓰는 키</h2><span class="p" data-p="core"></span></div>
+  <p class="when"><b>이 표만 먼저 외운다.</b> 나머지는 필요할 때 <kbd>&lt;leader&gt;</kbd> 를 누르고 기다리면 된다.</p>
+  <h3>코드 따라가기</h3>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>외우는 법</th></tr>
+    <tr><td>정의로 가기</td><td><kbd>gd</kbd></td><td><b>g</b>o <b>d</b>efinition</td></tr>
+    <tr><td>갔던 곳에서 돌아오기 / 다시 앞으로</td><td><kbd>&lt;C-o&gt;</kbd> / <kbd>&lt;C-i&gt;</kbd></td><td><b>o</b>ut / <b>i</b>n. 파일을 넘어가도 된다</td></tr>
+    <tr><td>쓰는 곳 모두 보기 (reference)</td><td><kbd>gr</kbd></td><td><b>g</b>o <b>r</b>eferences</td></tr>
+    <tr><td>이 파일 안에서만 다음 / 이전 쓰는 곳</td><td><kbd>]]</kbd> / <kbd>[[</kbd></td><td>커서를 이름 위에 두고</td></tr>
+    <tr><td>아웃라인 켜고 끄기 (필드, 생성자, 메서드)</td><td><kbd>&lt;leader&gt;cs</kbd></td><td><b>c</b>ode <b>s</b>ymbols. 오른쪽에 뜨고 같은 키로 닫힌다</td></tr>
+    <tr><td>메서드 이름을 쳐서 바로 가기</td><td><kbd>&lt;leader&gt;ss</kbd></td><td><b>s</b>earch <b>s</b>ymbols. 창을 남기지 않는다</td></tr>
+    <tr><td>클래스 이름으로 프로젝트 전체에서 찾기</td><td><kbd>&lt;leader&gt;sS</kbd></td><td>대문자 S = 더 넓게</td></tr>
+  </table></div>
+  <p class="tip"><span>아웃라인은 열려도 커서가 코드에 남는다. <kbd>&lt;C-l&gt;</kbd> 로 들어가서 <kbd>Enter</kbd> 로 이동, <kbd>o</kbd> 는 이동하고 닫기, <kbd>zM</kbd> / <kbd>zR</kbd> 은 모두 접기 / 펴기.</span></p>
+  <h3>파일 찾기, 내용 찾기</h3>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>외우는 법</th></tr>
+    <tr><td>파일: 프로젝트 루트 기준</td><td><kbd>&lt;leader&gt;&lt;space&gt;</kbd></td><td>스페이스 두 번</td></tr>
+    <tr><td>파일: nvim 을 연 위치 기준</td><td><kbd>&lt;leader&gt;fF</kbd></td><td><b>f</b>ind <b>F</b>ile</td></tr>
+    <tr><td>내용: 프로젝트 루트 기준</td><td><kbd>&lt;leader&gt;/</kbd></td><td>vim 의 <code>/</code> 를 프로젝트로 넓힌 것</td></tr>
+    <tr><td>내용: nvim 을 연 위치 기준</td><td><kbd>&lt;leader&gt;sG</kbd></td><td><b>s</b>earch <b>G</b>rep</td></tr>
+    <tr><td>커서 아래 단어를 전체에서</td><td><kbd>&lt;leader&gt;sw</kbd></td><td><b>s</b>earch <b>w</b>ord. 선택하고 누르면 선택한 글자로</td></tr>
+    <tr><td>방금 한 검색 다시 열기</td><td><kbd>&lt;leader&gt;sR</kbd></td><td><b>s</b>earch <b>R</b>esume</td></tr>
+  </table></div>
+  <p class="tip"><span><b>소문자는 루트, 대문자는 연 위치.</b> <kbd>ff</kbd>/<kbd>fF</kbd>, <kbd>sg</kbd>/<kbd>sG</kbd>, <kbd>sw</kbd>/<kbd>sW</kbd>, <kbd>e</kbd>/<kbd>E</kbd> 가 모두 같은 규칙이다.</span></p>
+  <p class="trap"><span>"루트"는 지금 보는 파일에 따라 달라진다. <code>book-practice</code> 의 <b>Java 파일</b>에서는 jdtls 가 정한 <code>book-practice</code> 가 루트지만, <code>build.gradle</code> 이나 <code>application.properties</code> 에서는 git 저장소인 바깥 <code>spring-boot-study</code> 전체가 된다. 결과가 너무 많으면 <code>book-practice</code> 에서 nvim 을 열고 대문자 쪽을 쓴다.</span></p>
+  <h3>바꾸기</h3>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>외우는 법</th></tr>
+    <tr><td>글자 하나</td><td><kbd>r</kbd> + 글자</td><td><b>r</b>eplace</td></tr>
+    <tr><td>단어 하나</td><td><kbd>ciw</kbd></td><td><b>c</b>hange <b>i</b>nner <b>w</b>ord. 따옴표 안은 <code>ci"</code>, 괄호 안은 <code>ci(</code></td></tr>
+    <tr><td>같은 단어를 하나씩 확인하며</td><td><kbd>*</kbd> <kbd>N</kbd> <kbd>cgn</kbd> 새 글자 <kbd>Esc</kbd></td><td>그다음 <kbd>n</kbd> 으로 가서 보고, 바꾸려면 <kbd>.</kbd>, 건너뛰려면 또 <kbd>n</kbd></td></tr>
+    <tr><td>변수, 메서드, 클래스 이름 (쓰는 곳까지)</td><td><kbd>&lt;leader&gt;cr</kbd></td><td><b>c</b>ode <b>r</b>ename. 코드 이름은 글자 바꾸기보다 이걸 먼저</td></tr>
+    <tr><td>이 파일 전체의 글자</td><td><code>:%s/옛/새/g</code></td><td><code>%</code> = 파일 전체. 끝을 <code>gc</code> 로 하면 하나씩 묻는다</td></tr>
+    <tr><td>프로젝트 전체의 글자</td><td><kbd>&lt;leader&gt;sr</kbd></td><td><b>s</b>earch <b>r</b>eplace. 미리 보고 normal 모드에서 <kbd>\r</kbd> 로 적용, <kbd>q</kbd> 로 닫기</td></tr>
+  </table></div>
+  <h3>선택한 부분만 찾고 바꾸기</h3>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>외우는 법</th></tr>
+    <tr><td>줄 단위로 고른 곳에서만 바꾸기</td><td><kbd>V</kbd> 로 고르고 <code>:s/옛/새/g</code></td><td><code>:</code> 를 누르면 <code>'&lt;,'&gt;</code> 가 저절로 붙는다. 지우지 않는다</td></tr>
+    <tr><td>줄의 <b>일부</b>만 골라 바꾸기</td><td><kbd>v</kbd> 로 고르고 <code>:s/\%V옛/새/g</code></td><td><code>\%V</code> = 고른 영역 안</td></tr>
+    <tr><td>고른 영역 안에서 찾기</td><td>고르고 <kbd>Esc</kbd>, <code>/\%V찾을말</code></td><td><kbd>n</kbd> / <kbd>N</kbd> 도 그 안에서만 돈다</td></tr>
+    <tr><td>검색 화면에서 보며 바꾸기</td><td>고르고 <code>:GrugFarWithin</code></td><td>적용은 <kbd>\r</kbd></td></tr>
+    <tr><td>고른 글자를 프로젝트 전체에서 바꾸기</td><td>고르고 <kbd>&lt;leader&gt;sr</kbd></td><td>고른 글자가 검색 칸에 들어간다. 범위가 되는 게 아니다</td></tr>
+  </table></div>
+  <p class="trap"><span><code>\%V</code> 없이 단어 하나만 골라 <code>:s</code> 를 하면 <b>그 줄 전체</b>가 바뀐다. <code>:s</code> 는 고른 글자가 아니라 고른 줄에 적용되기 때문이다.</span></p>
+  <h3>줄 옮기기</h3>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>외우는 법</th></tr>
+    <tr><td>줄을 아래 / 위로</td><td><kbd>&lt;M-j&gt;</kbd> / <kbd>&lt;M-k&gt;</kbd></td><td>Alt(Option)+j/k. 들여쓰기도 맞춰 준다</td></tr>
+    <tr><td>여러 줄을 한 번에</td><td><kbd>V</kbd> 로 고르고 <kbd>&lt;M-j&gt;</kbd> / <kbd>&lt;M-k&gt;</kbd></td><td>선택이 유지돼서 계속 누르면 된다</td></tr>
+    <tr><td>세 줄 아래로</td><td><kbd>3</kbd> <kbd>&lt;M-j&gt;</kbd></td><td>숫자를 먼저</td></tr>
+  </table></div>
+  <div class="try">
+    <h3><span class="eyebrow">해보기</span>바꾸기 네 가지를 한 번씩</h3>
+    <ol class="steps">
+      <li><label><input type="checkbox" data-id="core-1"><span><kbd>&lt;leader&gt;.</kbd> 스크래치에 <code>foo foo</code> 를 세 줄 쓴다</span></label></li>
+      <li><label><input type="checkbox" data-id="core-2"><span>첫 줄 첫 <code>foo</code> 에서 <kbd>*</kbd> <kbd>N</kbd> <kbd>cgn</kbd> <code>bar</code> <kbd>Esc</kbd>, 이어서 <kbd>.</kbd> 두 번 — <span class="expect">세 개가 바뀐다</span></span></label></li>
+      <li><label><input type="checkbox" data-id="core-3"><span><kbd>u</kbd> 를 여러 번 눌러 되돌리고, <kbd>V</kbd> <kbd>j</kbd> 로 두 줄을 골라 <code>:s/foo/bar/g</code> — <span class="expect">두 줄만 바뀐다</span></span></label></li>
+      <li><label><input type="checkbox" data-id="core-4"><span>되돌리고, 첫 단어만 <kbd>viw</kbd> 로 골라 <code>:s/\%Vfoo/bar/g</code> — <span class="expect">그 단어만 바뀐다</span></span></label></li>
+      <li><label><input type="checkbox" data-id="core-5"><span>첫 줄에서 <kbd>3</kbd> <kbd>&lt;M-j&gt;</kbd>, 다시 <kbd>&lt;M-k&gt;</kbd> 로 올리기</span></label></li>
+      <li><label><input type="checkbox" data-id="core-6"><span>Java 파일에서 <kbd>&lt;leader&gt;cs</kbd> 로 아웃라인을 켰다가 같은 키로 끄기</span></label></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="wf" id="drill">
+  <div class="head"><span class="n">B</span><h2>which-key 익히기</h2></div>
+  <p class="when"><b>첫 글자는 분야, 두 번째 글자는 할 일.</b> 외울 것은 조합이 아니라 아래 첫 글자들이다. 막히면 <kbd>&lt;leader&gt;</kbd> 만 누르고 기다린다.</p>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>첫 글자</th><th>뜻</th><th>들어 있는 것</th></tr>
+    <tr><td><kbd>&lt;leader&gt;f</kbd></td><td><b>f</b>ile</td><td>파일 찾기, 최근 파일, 터미널</td></tr>
+    <tr><td><kbd>&lt;leader&gt;s</kbd></td><td><b>s</b>earch</td><td>내용, 심볼, 키맵, 바꾸기</td></tr>
+    <tr><td><kbd>&lt;leader&gt;c</kbd></td><td><b>c</b>ode</td><td>코드 액션, 이름 바꾸기, 아웃라인, 포맷</td></tr>
+    <tr><td><kbd>&lt;leader&gt;b</kbd> · <kbd>&lt;leader&gt;w</kbd> · <kbd>&lt;leader&gt;&lt;tab&gt;</kbd></td><td><b>b</b>uffer · <b>w</b>indow · tab</td><td>열어 둔 파일 · 화면 칸 · 화면 배치 한 벌</td></tr>
+    <tr><td><kbd>&lt;leader&gt;t</kbd> · <kbd>&lt;leader&gt;d</kbd></td><td><b>t</b>est · <b>d</b>ebug</td><td>테스트 · 디버거</td></tr>
+    <tr><td><kbd>&lt;leader&gt;g</kbd> · <kbd>&lt;leader&gt;x</kbd></td><td><b>g</b>it · 문제 목록</td><td>lazygit, 변경 이력 · 에러와 TODO 모아 보기</td></tr>
+    <tr><td><kbd>&lt;leader&gt;u</kbd> · <kbd>&lt;leader&gt;q</kbd></td><td><b>u</b>i 켜고 끄기 · <b>q</b>uit</td><td>줄번호, 힌트 등 · 종료와 세션</td></tr>
+    <tr><td><kbd>g</kbd> · <kbd>]</kbd> / <kbd>[</kbd></td><td><b>g</b>o · 다음 / 이전</td><td>정의, 참조, 구현 · 에러(<code>e</code>), 메서드(<code>f</code>), 변경(<code>h</code>)</td></tr>
+  </table></div>
+  <div class="drill" id="drillbox">
+    <div class="drill-top">
+      <h3><span class="eyebrow">키 연습</span>보고 직접 눌러 보기</h3>
+      <span class="drill-score" id="drill-score"></span>
+    </div>
+    <div class="drill-groups" id="drill-groups" role="group" aria-label="연습할 묶음"></div>
+    <div class="drill-pad" id="drill-pad" tabindex="0" role="application" aria-label="키 연습. 누르고 키를 입력하세요">
+      <p class="drill-q" id="drill-q"></p>
+      <div class="drill-keys" id="drill-keys"></div>
+      <p class="drill-msg" id="drill-msg" aria-live="polite"></p>
+    </div>
+    <div class="drill-actions">
+      <button type="button" id="drill-hint">다음 키 하나 보기</button>
+      <button type="button" id="drill-skip">답 보고 넘기기</button>
+    </div>
+    <p class="expect">상자를 누르고 nvim 에서 누르듯 그대로 친다. 한글 입력 상태여도 된다. 힌트 없이 세 번 연속 맞히면 외운 것으로 치고, 틀린 것이 더 자주 나온다.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="wf" id="spring">
+  <div class="head"><span class="n">C</span><h2>Spring Boot (Java)</h2><span class="p" data-p="spring"></span></div>
+  <p class="when"><b>IntelliJ 에서 <kbd>Alt+Enter</kbd>, <kbd>Alt+Insert</kbd> 로 하던 일</b>은 <kbd>&lt;leader&gt;ca</kbd> 와 <kbd>&lt;leader&gt;cA</kbd> 에 있다. 아래 메뉴는 <code>book-practice</code> 에서 실제로 나오는 것이다.</p>
+  <h3>코드 만들고 고치기</h3>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>외우는 법</th></tr>
+    <tr><td>import 추가, 자동 수정, 자리에 맞는 제안</td><td><kbd>&lt;leader&gt;ca</kbd></td><td><b>c</b>ode <b>a</b>ction. 빨간 줄 위에서</td></tr>
+    <tr><td>생성자, <code>toString</code>, <code>equals</code>, 메서드 오버라이드 만들기</td><td><kbd>&lt;leader&gt;cA</kbd></td><td>클래스 이름 위에서. Generate …, Override/Implement Methods …</td></tr>
+    <tr><td>import 정리</td><td><kbd>&lt;leader&gt;co</kbd></td><td><b>c</b>ode <b>o</b>rganize</td></tr>
+    <tr><td>식을 변수로 / 상수로 빼기</td><td><kbd>&lt;leader&gt;cxv</kbd> / <kbd>&lt;leader&gt;cxc</kbd></td><td>e<b>x</b>tract <b>v</b>ariable / <b>c</b>onstant</td></tr>
+    <tr><td>고른 줄을 메서드로 빼기</td><td><kbd>V</kbd> 로 고르고 <kbd>&lt;leader&gt;cxm</kbd></td><td>e<b>x</b>tract <b>m</b>ethod. 선택했을 때만 있다</td></tr>
+    <tr><td>Javadoc 뼈대</td><td><kbd>&lt;leader&gt;cD</kbd></td><td>메서드 위에서</td></tr>
+  </table></div>
+  <h3>흐름 따라가기: Controller → Service → Repository</h3>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>외우는 법</th></tr>
+    <tr><td>인터페이스에서 구현으로</td><td><kbd>gI</kbd></td><td><b>g</b>o <b>I</b>mplementation</td></tr>
+    <tr><td>변수의 타입으로 (<code>coffeeRepository</code> → <code>CoffeeRepository</code>)</td><td><kbd>gy</kbd></td><td><b>g</b>o t<b>y</b>pe</td></tr>
+    <tr><td>이 메서드를 부르는 곳 / 이 메서드가 부르는 것</td><td><kbd>gai</kbd> / <kbd>gao</kbd></td><td>c<b>a</b>lls <b>i</b>ncoming / <b>o</b>utgoing</td></tr>
+    <tr><td>부모 메서드로</td><td><kbd>&lt;leader&gt;cgs</kbd></td><td><b>g</b>oto <b>s</b>uper</td></tr>
+    <tr><td>어노테이션, 라이브러리 설명 / 안쪽 코드</td><td><kbd>K</kbd> / <kbd>gd</kbd></td><td><code>@Entity</code> 위에서도 된다</td></tr>
+    <tr><td>다음 / 이전 메서드</td><td><kbd>]f</kbd> / <kbd>[f</kbd></td><td><b>f</b>unction</td></tr>
+  </table></div>
+  <h3>Spring 다운 검색</h3>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>입력할 말</th></tr>
+    <tr><td>API 주소 전부 보기</td><td><kbd>&lt;leader&gt;/</kbd></td><td><code>@(Get|Post|Put|Delete|Patch|Request)Mapping</code></td></tr>
+    <tr><td>Bean 이 되는 클래스 전부</td><td><kbd>&lt;leader&gt;/</kbd></td><td><code>@(Service|Component|Repository|Configuration|RestController)</code></td></tr>
+    <tr><td>설정값을 쓰는 곳</td><td><kbd>&lt;leader&gt;/</kbd></td><td><code>@Value|@ConfigurationProperties</code></td></tr>
+    <tr><td>특정 파일에서만</td><td><kbd>&lt;leader&gt;/</kbd></td><td>뒤에 <code> -- -g=*.properties</code> 를 붙인다</td></tr>
+  </table></div>
+  <p class="tip"><span>자주 보는 검색은 결과 창에서 <kbd>&lt;C-q&gt;</kbd> 로 목록에 담아 두고 <kbd>]q</kbd> / <kbd>[q</kbd> 로 넘긴다.</span></p>
+  <h3>실행, 테스트, 디버그</h3>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>외우는 법</th></tr>
+    <tr><td>서버 켜기</td><td><kbd>&lt;C-/&gt;</kbd> 에서 <code>./gradlew bootRun</code></td><td>아래 터미널. Java 파일에서 열면 <code>book-practice</code> 에서 시작한다</td></tr>
+    <tr><td>API 불러 보기</td><td><kbd>&lt;C-\&gt;</kbd> 에서 <code>curl</code></td><td>떠 있는 터미널이라 서버 로그와 따로 쓴다</td></tr>
+    <tr><td>커서가 있는 테스트 하나 / 이 클래스 전부</td><td><kbd>&lt;leader&gt;tr</kbd> / <kbd>&lt;leader&gt;tt</kbd></td><td><b>t</b>est <b>r</b>un</td></tr>
+    <tr><td>목록에서 골라 테스트</td><td><kbd>&lt;leader&gt;tT</kbd></td><td>Java 파일에서만 이렇게 동작한다</td></tr>
+    <tr><td>중단점 → 디버그로 실행</td><td><kbd>&lt;leader&gt;db</kbd> → <kbd>&lt;leader&gt;dc</kbd></td><td><b>b</b>reakpoint → <b>c</b>ontinue. 처음엔 main 클래스를 고른다</td></tr>
+    <tr><td>한 줄씩 / 안으로 / 밖으로</td><td><kbd>&lt;leader&gt;dO</kbd> / <kbd>&lt;leader&gt;di</kbd> / <kbd>&lt;leader&gt;do</kbd></td><td><b>O</b>ver / <b>i</b>nto / <b>o</b>ut</td></tr>
+    <tr><td>변수 창 / 값 보기 / 끝내기</td><td><kbd>&lt;leader&gt;du</kbd> / <kbd>&lt;leader&gt;de</kbd> / <kbd>&lt;leader&gt;dt</kbd></td><td><b>u</b>i / <b>e</b>val / <b>t</b>erminate</td></tr>
+  </table></div>
+  <div class="try">
+    <h3><span class="eyebrow">해보기</span>커피 API 로 한 바퀴</h3>
+    <ol class="steps">
+      <li><label><input type="checkbox" data-id="spring-1"><span><code>RestApiDemoController</code> 의 <code>findAll</code> 위에서 <kbd>K</kbd> → <kbd>gd</kbd> → <kbd>&lt;C-o&gt;</kbd></span></label></li>
+      <li><label><input type="checkbox" data-id="spring-2"><span><code>CoffeeRepository</code> 이름 위에서 <kbd>gr</kbd> — <span class="expect">DataLoader 와 Controller 가 나온다</span></span></label></li>
+      <li><label><input type="checkbox" data-id="spring-3"><span><code>BookPracticeApplication</code> 에서 <kbd>&lt;leader&gt;cs</kbd> — <span class="expect">Coffee 의 필드, 생성자, getter 가 한눈에</span></span></label></li>
+      <li><label><input type="checkbox" data-id="spring-4"><span><kbd>&lt;leader&gt;/</kbd> 에 <code>@(Get|Post|Put|Delete|Patch|Request)Mapping</code> — <span class="expect">/coffees, /greeting 주소들</span></span></label></li>
+      <li><label><input type="checkbox" data-id="spring-5"><span><code>class Coffee</code> 이름 위에서 <kbd>&lt;leader&gt;cA</kbd> → Generate toString()... → 확인하고 <kbd>u</kbd></span></label></li>
+      <li><label><input type="checkbox" data-id="spring-6"><span><code>DataLoader</code> 의 <code>List.of(</code> 위에서 <kbd>&lt;leader&gt;cxv</kbd> — <span class="expect">변수로 빠진다</span> → <kbd>u</kbd></span></label></li>
+      <li><label><input type="checkbox" data-id="spring-7"><span><kbd>&lt;C-/&gt;</kbd> 에서 <code>./gradlew bootRun</code>, <kbd>&lt;C-\&gt;</kbd> 에서 <code>curl localhost:8080/coffees</code></span></label></li>
+      <li><label><input type="checkbox" data-id="spring-8"><span><code>getCoffees</code> 안에 <kbd>&lt;leader&gt;db</kbd>, 켜 둔 서버를 끄고 <kbd>&lt;leader&gt;dc</kbd> 로 다시 띄운 뒤 <code>curl</code> — <span class="expect">그 줄에서 멈춘다</span></span></label></li>
+    </ol>
+  </div>
+  <p class="trap"><span>의존성을 추가했는데 새 어노테이션을 모르면 <code>build.gradle</code> 을 nvim 에서 저장했는지 본다. 저장하면 자동으로 다시 읽고(1분쯤), 밖에서 고쳤으면 <code>:JdtUpdateConfig</code>.</span></p>
+  <p class="trap"><span><code>CoffeeRepository</code> 같은 Spring Data 인터페이스에서 <kbd>gI</kbd> 를 해도 내 구현은 안 나온다. 구현은 실행할 때 Spring 이 만든다.</span></p>
+  <p class="trap"><span><code>application.properties</code> 의 키 자동완성과 Bean 목록 화면은 없다. 별도의 Spring 언어 서버가 필요한데, Java 프로세스가 하나 더 떠서 메모리 4GB 에는 부담이라 넣지 않았다.</span></p>
+</section>
+
+<!-- ============================================================ -->
+<section class="wf" id="react">
+  <div class="head"><span class="n">D</span><h2>React (TSX)</h2><span class="p" data-p="react"></span></div>
+  <p class="when"><b>import 와 태그</b>를 손으로 고치지 않는다. 나머지는 A 의 키가 그대로 통한다.</p>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>외우는 법</th></tr>
+    <tr><td>빠진 import 한꺼번에 추가</td><td><kbd>&lt;leader&gt;cM</kbd></td><td><b>M</b>issing imports</td></tr>
+    <tr><td>import 정리</td><td><kbd>&lt;leader&gt;co</kbd></td><td><b>o</b>rganize</td></tr>
+    <tr><td>고칠 수 있는 것 모두 자동 수정</td><td><kbd>&lt;leader&gt;cD</kbd></td><td><b>D</b>iagnostics. TS 파일에서는 주석 뼈대 대신 이 동작이다</td></tr>
+    <tr><td>타입 선언(<code>.d.ts</code>)이 아니라 진짜 소스로</td><td><kbd>gD</kbd></td><td><kbd>gd</kbd> 가 타입 파일로 갈 때</td></tr>
+    <tr><td>이 컴포넌트 파일을 import 하는 곳</td><td><kbd>gR</kbd></td><td>파일 단위 <b>R</b>eferences</td></tr>
+    <tr><td>파일 이름 바꾸고 import 경로도 고치기</td><td><kbd>&lt;leader&gt;cR</kbd></td><td><b>R</b>ename file</td></tr>
+    <tr><td>컴포넌트 뼈대</td><td><code>rafce</code> → <kbd>Enter</kbd></td><td>insert 모드 스니펫</td></tr>
+    <tr><td>태그 안 내용 바꾸기 / 태그째 지우기</td><td><kbd>cit</kbd> / <kbd>dat</kbd></td><td><b>i</b>nner / <b>a</b>round <b>t</b>ag</td></tr>
+    <tr><td><code>{ }</code> 안 바꾸기</td><td><kbd>ci{</kbd></td><td>props, 객체, JSX 식</td></tr>
+    <tr><td>JSX 주석</td><td><kbd>gcc</kbd></td><td><code>{/* */}</code> 로 알아서 단다</td></tr>
+  </table></div>
+  <p class="tip"><span>저장하면 포맷된다. eslint 설정이 있는 프로젝트는 prettier, 없으면 biome.</span></p>
+  <p class="trap"><span>JS/TS 테스트는 <kbd>&lt;leader&gt;tr</kbd> 로 못 돌린다(어댑터 없음). <kbd>&lt;C-/&gt;</kbd> 터미널에서 돌린다.</span></p>
+  <div class="try">
+    <h3><span class="eyebrow">해보기</span>컴포넌트 하나 만들기</h3>
+    <ol class="steps">
+      <li><label><input type="checkbox" data-id="react-1"><span>새 <code>.tsx</code> 파일에서 insert 모드로 <code>rafce</code> → <kbd>Enter</kbd></span></label></li>
+      <li><label><input type="checkbox" data-id="react-2"><span><code>useState</code> 를 import 없이 쓰고 normal 모드에서 <kbd>&lt;leader&gt;cM</kbd> — <span class="expect">import 가 생긴다</span></span></label></li>
+      <li><label><input type="checkbox" data-id="react-3"><span><code>&lt;div&gt;</code> 안에서 <kbd>cit</kbd> 로 내용 바꾸기</span></label></li>
+      <li><label><input type="checkbox" data-id="react-4"><span>컴포넌트 이름 위에서 <kbd>&lt;leader&gt;cr</kbd>, 파일은 <kbd>&lt;leader&gt;cR</kbd> 로 이름 바꾸기</span></label></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="wf" id="rust">
+  <div class="head"><span class="n">E</span><h2>Rust</h2><span class="p" data-p="rust"></span></div>
+  <p class="when"><b>컴파일러 메시지를 그 자리에서 읽고 고친다.</b> 저장할 때마다 검사가 돈다.</p>
+  <div class="tablewrap"><table class="keys todo">
+    <tr><th>하고 싶은 것</th><th>키</th><th>외우는 법</th></tr>
+    <tr><td>묶어서 보여주는 코드 액션</td><td><kbd>&lt;leader&gt;cR</kbd></td><td>Rust 파일에서는 파일 이름 바꾸기 대신 이 동작이다. <kbd>&lt;leader&gt;ca</kbd> 도 된다</td></tr>
+    <tr><td>다음 에러로 → 전문 보기</td><td><kbd>]e</kbd> → <kbd>&lt;leader&gt;cd</kbd></td><td><b>e</b>rror → <b>d</b>iagnostics</td></tr>
+    <tr><td>에러 코드 설명</td><td><code>:RustLsp explainError</code></td><td><code>E0382</code> 같은 것</td></tr>
+    <tr><td>추론된 타입 보이기 / 숨기기</td><td><kbd>&lt;leader&gt;uh</kbd></td><td>inlay <b>h</b>int</td></tr>
+    <tr><td>trait 구현으로 / 타입 정의로</td><td><kbd>gI</kbd> / <kbd>gy</kbd></td><td></td></tr>
+    <tr><td>매크로 펼쳐 보기</td><td><code>:RustLsp expandMacro</code></td><td><code>println!</code> 위에서</td></tr>
+    <tr><td>커서가 있는 테스트 실행</td><td><kbd>&lt;leader&gt;tr</kbd></td><td>결과 창은 <kbd>&lt;leader&gt;ts</kbd></td></tr>
+    <tr><td>디버그할 대상 고르기</td><td><kbd>&lt;leader&gt;dr</kbd></td><td><b>d</b>ebug <b>r</b>ust. Rust 파일에서만</td></tr>
+  </table></div>
+  <div class="try">
+    <h3><span class="eyebrow">해보기</span>소유권 에러 하나 고치기</h3>
+    <ol class="steps">
+      <li><label><input type="checkbox" data-id="rust-1"><span><code>let a = String::from("x"); let b = a; println!("{a}");</code> 를 쓰고 저장 — <span class="expect">빨간 줄</span></span></label></li>
+      <li><label><input type="checkbox" data-id="rust-2"><span><kbd>]e</kbd> → <kbd>&lt;leader&gt;cd</kbd> 로 읽고 <code>:RustLsp explainError</code></span></label></li>
+      <li><label><input type="checkbox" data-id="rust-3"><span><kbd>&lt;leader&gt;ca</kbd> 로 제안 보기, 또는 <code>a.clone()</code> 으로 고치기</span></label></li>
+      <li><label><input type="checkbox" data-id="rust-4"><span><kbd>&lt;leader&gt;uh</kbd> 를 켜고 <code>b</code> 옆에 타입이 보이는지</span></label></li>
+    </ol>
+  </div>
+</section>
 
 <!-- ============================================================ -->
 <section class="wf" id="s1">
@@ -265,7 +522,7 @@
       <li><label><input type="checkbox" data-id="s2-5"><span><kbd>&lt;leader&gt;bo</kbd> 로 현재 것 빼고 전부 닫기</span></label></li>
     </ol>
   </div>
-  <p class="tip">picker 안에서는 <kbd>&lt;C-j&gt;</kbd>/<kbd>&lt;C-k&gt;</kbd> 이동, <kbd>&lt;C-v&gt;</kbd> 세로분할로 열기, <kbd>&lt;C-q&gt;</kbd> 결과 전부를 quickfix 로 보내기.</p>
+  <p class="tip"><span>picker 안에서는 <kbd>&lt;C-j&gt;</kbd>/<kbd>&lt;C-k&gt;</kbd> 이동, <kbd>&lt;C-v&gt;</kbd> 세로분할로 열기, <kbd>&lt;C-q&gt;</kbd> 결과 전부를 quickfix 로 보내기.</span></p>
 </section>
 
 <!-- ============================================================ -->
@@ -278,7 +535,7 @@
     <tr><td><kbd>&lt;leader&gt;sw</kbd></td><td>커서 단어(또는 선택)로 grep</td></tr>
     <tr><td><kbd>&lt;leader&gt;sb</kbd></td><td>현재 버퍼 줄 검색 — 긴 파일에서 <code>/</code> 대신</td></tr>
     <tr><td><kbd>&lt;leader&gt;sB</kbd></td><td>열린 버퍼들만 grep</td></tr>
-    <tr><td><kbd>&lt;leader&gt;sr</kbd></td><td>검색·치환 (grug-far). 정규식, 파일 필터, 미리보기 후 일괄 적용</td></tr>
+    <tr><td><kbd>&lt;leader&gt;sr</kbd></td><td>검색·치환 (grug-far). 정규식, 파일 필터, 미리보고 <kbd>\r</kbd> 로 일괄 적용</td></tr>
     <tr><td><kbd>&lt;leader&gt;sR</kbd></td><td>직전 picker 다시 열기</td></tr>
     <tr><td><kbd>s</kbd> + 두 글자</td><td>flash — 화면 안 아무 곳으로 점프. 라벨 글자 누르면 이동</td></tr>
     <tr><td><kbd>S</kbd></td><td>flash treesitter — 함수/블록 단위 선택</td></tr>
@@ -293,7 +550,7 @@
       <li><label><input type="checkbox" data-id="s3-1"><span><kbd>&lt;leader&gt;/</kbd> → <code>winborder</code> → 결과에서 Enter 로 이동</span></label></li>
       <li><label><input type="checkbox" data-id="s3-2"><span>커서를 <code>rounded</code> 위에 두고 <kbd>&lt;leader&gt;sw</kbd> — <span class="expect">같은 단어 쓰는 곳 전부</span></span></label></li>
       <li><label><input type="checkbox" data-id="s3-3"><span><kbd>s</kbd> 누르고 화면에 보이는 아무 단어의 앞 두 글자 입력 → 뜬 라벨 글자 누르기</span></label></li>
-      <li><label><input type="checkbox" data-id="s3-4"><span><kbd>&lt;leader&gt;sr</kbd> → Search 에 <code>foo</code>, Replace 에 <code>bar</code>, Files filter 에 <code>*.md</code> → 미리보기만 보고 <kbd>&lt;leader&gt;qq</kbd>? 아니, 그 창에서 <kbd>q</kbd> 로 닫기 (적용 안 함)</span></label></li>
+      <li><label><input type="checkbox" data-id="s3-4"><span><kbd>&lt;leader&gt;sr</kbd> → Search 에 <code>foo</code>, Replace 에 <code>bar</code>, Files filter 에 <code>*.md</code> → 미리보기만 보고 normal 모드에서 <kbd>q</kbd> 로 닫기 (적용 안 함)</span></label></li>
       <li><label><input type="checkbox" data-id="s3-5"><span>아무거나 몇 번 수정·undo 한 뒤 <kbd>&lt;leader&gt;su</kbd> 로 트리 보기</span></label></li>
     </ol>
   </div>
@@ -333,7 +590,7 @@
 <!-- ============================================================ -->
 <section class="wf" id="s5">
   <div class="head"><span class="n">05</span><h2>코드 이해 (LSP)</h2><span class="p" data-p="s5"></span></div>
-  <p class="when"><b>"이거 뭐지 / 어디서 정의됐지 / 누가 쓰지 / 이름 바꾸고 싶다"</b>. 언어 서버가 붙어야 동작한다 — 상태줄에 서버 이름이 보이거나 <code>:LspInfo</code> 로 확인. 아래 키는 <b>LSP 가 붙은 버퍼에서만</b> 생긴다.</p>
+  <p class="when"><b>"이거 뭐지 / 어디서 정의됐지 / 누가 쓰지 / 이름 바꾸고 싶다"</b>. 언어 서버가 붙어야 동작한다 — <kbd>&lt;leader&gt;cl</kbd> 로 확인. 아래 키는 <b>LSP 가 붙은 버퍼에서만</b> 생긴다.</p>
   <div class="tablewrap"><table class="keys">
     <tr><th>키</th><th>동작</th></tr>
     <tr><td><kbd>K</kbd></td><td>hover — 타입, 문서. 한 번 더 누르면 창 안으로 들어가 스크롤</td></tr>
@@ -344,7 +601,7 @@
     <tr><td><kbd>&lt;leader&gt;ca</kbd></td><td>코드 액션 — import 추가, 자동 수정, 리팩터 제안</td></tr>
     <tr><td><kbd>&lt;leader&gt;cr</kbd></td><td>심볼 이름 바꾸기 (프로젝트 전체)</td></tr>
     <tr><td><kbd>&lt;leader&gt;cR</kbd></td><td>파일 이름 바꾸기 + import 경로 갱신 (TS)</td></tr>
-    <tr><td><kbd>&lt;leader&gt;cs</kbd> / <kbd>ss</kbd></td><td>심볼 아웃라인 (Trouble 창) / picker</td></tr>
+    <tr><td><kbd>&lt;leader&gt;cs</kbd> / <kbd>ss</kbd></td><td>아웃라인 켜고 끄기 (오른쪽 창) / 이름으로 골라 가기</td></tr>
     <tr><td><kbd>&lt;leader&gt;cS</kbd></td><td>정의·참조 등을 한 창에 (Trouble LSP)</td></tr>
     <tr><td><kbd>&lt;leader&gt;uh</kbd></td><td>inlay hint 토글 (타입·인자 이름 인라인 표시)</td></tr>
     <tr><td><kbd>&lt;leader&gt;cl</kbd></td><td>LspInfo — 무슨 서버가 붙었나, 왜 안 붙나</td></tr>
@@ -354,7 +611,7 @@
   <div class="try">
     <h3><span class="eyebrow">해보기</span>정의 → 참조 → 이름 변경</h3>
     <ol class="steps">
-      <li><label><input type="checkbox" data-id="s5-1"><span>아무 프로젝트의 Python/TS 파일을 열고 상태줄에 서버(pyright·ruff / vtsls) 가 뜨는지. 안 뜨면 <kbd>&lt;leader&gt;cl</kbd></span></label></li>
+      <li><label><input type="checkbox" data-id="s5-1"><span>아무 프로젝트의 Python/TS 파일을 열고 <kbd>&lt;leader&gt;cl</kbd> 에서 서버(pyright·ruff / vtsls)가 붙어 있는지</span></label></li>
       <li><label><input type="checkbox" data-id="s5-2"><span>함수 호출 위에서 <kbd>K</kbd> → <kbd>gd</kbd> → <kbd>&lt;C-o&gt;</kbd> 로 복귀</span></label></li>
       <li><label><input type="checkbox" data-id="s5-3"><span>같은 자리에서 <kbd>gr</kbd> — 참조 목록에서 하나 골라 이동</span></label></li>
       <li><label><input type="checkbox" data-id="s5-4"><span>변수 하나를 <kbd>&lt;leader&gt;cr</kbd> 로 이름 변경 → <span class="expect">모든 사용처가 같이 바뀜</span> → <kbd>u</kbd> 로 되돌리기</span></label></li>
@@ -362,8 +619,8 @@
       <li><label><input type="checkbox" data-id="s5-6"><span><kbd>&lt;leader&gt;uh</kbd> 켜고 함수 호출 인자 옆 힌트 보기</span></label></li>
     </ol>
   </div>
-  <p class="trap">Python 은 <b>진단이 ruff 만</b> 나온다 (설정 D1). 타입 에러(<code>x: int = "a"</code>)는 표시되지 않는다. 필요하면 <code>lua/plugins/lsp.lua</code> 의 <code>ignore</code> 를 지운다.</p>
-  <p class="trap">Java 는 JDK 21 이 PATH 에 있어야 jdtls 가 뜬다 — fish 터미널에서 실행. 첫 프로젝트는 인덱싱에 1~2분.</p>
+  <p class="trap"><span>Python 은 <b>진단이 ruff 만</b> 나온다 (설정 D1). 타입 에러(<code>x: int = "a"</code>)는 표시되지 않는다. 필요하면 <code>lua/plugins/lsp.lua</code> 의 <code>ignore</code> 를 지운다.</span></p>
+  <p class="trap"><span>Java 는 JDK 21 이 PATH 에 있어야 jdtls 가 뜬다 — fish 터미널에서 실행. 첫 프로젝트는 인덱싱에 1~2분.</span></p>
 </section>
 
 <!-- ============================================================ -->
@@ -377,7 +634,7 @@
     <tr><td><kbd>&lt;leader&gt;xx</kbd> / <kbd>xX</kbd></td><td>Trouble: 프로젝트 전체 / 현재 버퍼 진단 목록</td></tr>
     <tr><td><kbd>]q</kbd> / <kbd>[q</kbd></td><td>Trouble·quickfix 항목 이동 (목록 창에 있지 않아도 됨)</td></tr>
     <tr><td><kbd>&lt;leader&gt;sd</kbd> / <kbd>sD</kbd></td><td>진단을 picker 로 (전체 / 버퍼)</td></tr>
-    <tr><td><kbd>&lt;leader&gt;xq</kbd> / <kbd>xl</kbd></td><td>quickfix / location 리스트 (Trouble)</td></tr>
+    <tr><td><kbd>&lt;leader&gt;xQ</kbd> / <kbd>xL</kbd></td><td>quickfix / location 리스트 (Trouble). 소문자 <kbd>xq</kbd> / <kbd>xl</kbd> 은 nvim 기본 창</td></tr>
     <tr><td><kbd>]t</kbd> / <kbd>[t</kbd> · <kbd>&lt;leader&gt;st</kbd> · <kbd>xt</kbd></td><td>TODO/FIX/HACK 주석 이동 · picker · Trouble</td></tr>
     <tr><td><kbd>&lt;leader&gt;ud</kbd></td><td>진단 표시 끄기/켜기 (집중할 때)</td></tr>
     <tr><td><kbd>&lt;leader&gt;uf</kbd> / <kbd>uF</kbd></td><td>저장 시 자동 포맷 토글 (전역 / 버퍼)</td></tr>
@@ -437,8 +694,10 @@
     <tr><td><kbd>&lt;C-h/j/k/l&gt;</kbd></td><td>창 사이 이동 (터미널 창 포함)</td></tr>
     <tr><td><kbd>&lt;leader&gt;-</kbd> / <kbd>|</kbd></td><td>가로 / 세로 분할. <kbd>&lt;leader&gt;wd</kbd> 닫기</td></tr>
     <tr><td><kbd>&lt;C-Up/Down/Left/Right&gt;</kbd></td><td>창 크기 조절</td></tr>
-    <tr><td><kbd>&lt;leader&gt;wm</kbd> / <kbd>uZ</kbd></td><td>현재 창 최대화 토글 (zoom)</td></tr>
-    <tr><td><kbd>&lt;leader&gt;&lt;tab&gt;&lt;tab&gt;</kbd> · <kbd>]</kbd> · <kbd>[</kbd> · <kbd>d</kbd></td><td>탭 새로 / 다음 / 이전 / 닫기</td></tr>
+    <tr><td><kbd>&lt;C-w&gt;f</kbd> / <kbd>&lt;leader&gt;wm</kbd></td><td>현재 창 최대화 토글 (zoom)</td></tr>
+    <tr><td><kbd>&lt;C-w&gt;q</kbd></td><td>창과 버퍼를 같이 닫기</td></tr>
+    <tr><td><kbd>Ctrl+Super+h/j/k/l</kbd></td><td>지금 버퍼를 그쪽 창으로 옮기기 (맥은 Ctrl+Cmd). 창이 없으면 나눈다</td></tr>
+    <tr><td><kbd>&lt;leader&gt;&lt;tab&gt;&lt;tab&gt;</kbd> · <kbd>]</kbd> · <kbd>[</kbd> · <kbd>d</kbd></td><td>탭(창 배치 한 벌) 새로 / 다음 / 이전 / 닫기. 번호는 상태줄 오른쪽에</td></tr>
   </table></div>
   <div class="try">
     <h3><span class="eyebrow">해보기</span>세 터미널 구분하기</h3>
@@ -456,7 +715,7 @@
 <section class="wf" id="s9">
   <div class="head"><span class="n">09</span><h2>테스트 (neotest)</h2><span class="p" data-p="s9"></span></div>
   <p class="when"><b>테스트를 터미널에서 <code>pytest</code>/<code>mvn test</code> 로 돌리고 결과를 눈으로 찾던 것</b>을 에디터 안으로 가져온다. 커서 위치의 테스트 하나만 실행하고, 실패하면 그 줄에 ✗ 와 메시지가 붙는다. <b>파일 저장할 때마다 자동 재실행</b>(watch)도 된다.</p>
-  <p>지원: <b>Python</b>(pytest — venv 에 pytest 설치 + <kbd>&lt;leader&gt;cv</kbd> 로 venv 선택), <b>Java</b>(JUnit — Maven/Gradle 프로젝트, neotest-java). 다른 언어는 어댑터를 추가해야 한다.</p>
+  <p>지원: <b>Python</b>(pytest — venv 에 pytest 설치 + <kbd>&lt;leader&gt;cv</kbd> 로 venv 선택), <b>Java</b>(JUnit — Maven/Gradle 프로젝트, neotest-java). <b>Rust</b>(cargo test, rustaceanvim). JS/TS 는 어댑터가 없다. Java 파일에서는 <kbd>tr</kbd> <kbd>tt</kbd> <kbd>tT</kbd> 를 neotest 대신 jdtls 가 맡는다 (C 장).</p>
   <div class="tablewrap"><table class="keys">
     <tr><th>키</th><th>동작</th></tr>
     <tr><td><kbd>&lt;leader&gt;ts</kbd></td><td>요약 창 — 파일/클래스/테스트 트리와 결과. 여기서 <kbd>r</kbd> 실행, <kbd>o</kbd> 출력, <kbd>i</kbd> 점프</td></tr>
@@ -481,7 +740,7 @@
       <li><label><input type="checkbox" data-id="s9-6"><span><kbd>&lt;leader&gt;tt</kbd> 파일 전체 → 요약 창에서 결과 트리 확인</span></label></li>
     </ol>
   </div>
-  <p class="trap">요약 창이 비어 있으면 어댑터가 프로젝트를 못 알아본 것이다. Python 은 <code>pytest</code> 가 선택된 venv 에 있어야 하고, Java 는 <code>pom.xml</code>/<code>build.gradle</code> 이 루트에 있어야 한다.</p>
+  <p class="trap"><span>요약 창이 비어 있으면 어댑터가 프로젝트를 못 알아본 것이다. Python 은 <code>pytest</code> 가 선택된 venv 에 있어야 하고, Java 는 <code>pom.xml</code>/<code>build.gradle</code> 이 루트에 있어야 한다.</span></p>
 </section>
 
 <!-- ============================================================ -->
@@ -511,7 +770,7 @@
       <li><label><input type="checkbox" data-id="s10-5"><span><kbd>&lt;leader&gt;dO</kbd> 몇 번 → <kbd>&lt;leader&gt;dt</kbd> 종료 → <kbd>&lt;leader&gt;du</kbd> 로 패널 닫기</span></label></li>
     </ol>
   </div>
-  <p class="trap">"No configuration found" 가 뜨면 그 언어의 dap 어댑터가 없는 것. <code>:Mason</code> 에서 debugpy / codelldb / js-debug-adapter / java-debug-adapter 설치 여부 확인.</p>
+  <p class="trap"><span>"No configuration found" 가 뜨면 그 언어의 dap 어댑터가 없는 것. <code>:Mason</code> 에서 debugpy / codelldb / js-debug-adapter / java-debug-adapter 설치 여부 확인.</span></p>
 </section>
 
 <!-- ============================================================ -->
@@ -538,7 +797,7 @@
       <li><label><input type="checkbox" data-id="s11-5"><span><kbd>&lt;leader&gt;W</kbd> 로 저장 → 트리에 Saved queries 생기는지</span></label></li>
     </ol>
   </div>
-  <p class="trap">접속 정보는 <code>~/.local/share/nvim/dadbod_ui/connections.json</code> 에 평문으로 남는다. 저장소에 넣지 말고, 운영 DB 비밀번호는 URL 에 쓰지 말 것 (<code>~/.pgpass</code> 등 클라이언트 쪽 인증 사용).</p>
+  <p class="trap"><span>접속 정보는 <code>~/.local/share/nvim/dadbod_ui/connections.json</code> 에 평문으로 남는다. 저장소에 넣지 말고, 운영 DB 비밀번호는 URL 에 쓰지 말 것 (<code>~/.pgpass</code> 등 클라이언트 쪽 인증 사용).</span></p>
 </section>
 
 <!-- ============================================================ -->
@@ -547,10 +806,10 @@
   <p class="when"><b>README·노트를 쓸 때.</b> 버퍼 안에서 제목·표·코드블록·체크박스가 렌더링되고(render-markdown), 이미지는 터미널이 지원하면 인라인으로 뜬다(snacks.image, ghostty). 브라우저 미리보기는 <kbd>&lt;leader&gt;cp</kbd>.</p>
   <div class="tablewrap"><table class="keys">
     <tr><th>키</th><th>동작</th></tr>
-    <tr><td>(자동)</td><td>normal 모드에선 렌더링, insert 로 들어간 줄은 원문 표시</td></tr>
+    <tr><td>(자동)</td><td>normal 모드에선 커서 줄까지 렌더링, insert 로 들어가면 전체가 원문</td></tr>
     <tr><td><kbd>&lt;leader&gt;cp</kbd></td><td>브라우저 미리보기 토글 (저장하면 실시간 반영)</td></tr>
-    <tr><td><kbd>&lt;leader&gt;uc</kbd></td><td>conceal 수준 토글 — 렌더링이 거슬리면 끈다</td></tr>
-    <tr><td><kbd>&lt;leader&gt;cf</kbd></td><td>prettier 로 표 정렬·목록 정리</td></tr>
+    <tr><td><kbd>&lt;leader&gt;uc</kbd></td><td>conceal 수준 토글. 렌더링 전체를 끄고 켜기는 <kbd>&lt;leader&gt;um</kbd></td></tr>
+    <tr><td><kbd>&lt;leader&gt;cf</kbd></td><td>dprint 로 표 정렬·목록 정리 (저장할 때도 된다)</td></tr>
     <tr><td><kbd>]]</kbd> / <kbd>[[</kbd></td><td>다음 / 이전 제목</td></tr>
     <tr><td><code>:InsertToc</code></td><td>목차 삽입 (markdown-toc)</td></tr>
     <tr><td><kbd>gx</kbd></td><td>커서 아래 링크·파일 경로를 시스템으로 열기</td></tr>
@@ -569,7 +828,7 @@
       <li><label><input type="checkbox" data-id="s12-6"><span>스크래치 마크다운에 <code>![](그 pdf 경로#page=2)</code> 를 쓰고 normal 모드로 — <span class="expect">2페이지가 인라인</span></span></label></li>
     </ol>
   </div>
-  <p class="trap">PDF 는 imagemagick 이 ghostscript(<code>gs</code>)에 위임하므로 <code>gs</code> 가 없으면 안 뜬다. Mermaid 는 <code>mmdc</code>, 수식은 <code>tectonic</code> 이 필요 (SETUP.md §4).</p>
+  <p class="trap"><span>PDF 는 imagemagick 이 ghostscript(<code>gs</code>)에 위임하므로 <code>gs</code> 가 없으면 안 뜬다. Mermaid 는 <code>mmdc</code>, 수식은 <code>tectonic</code> 이 필요 (SETUP.md §4).</span></p>
 </section>
 
 <!-- ============================================================ -->
@@ -602,9 +861,9 @@
 </section>
 
 <footer>
-  <p>키맵 출처: 이 설정에서 실측한 <code>nvim_get_keymap</code> 결과 (2026-09-08, LazyVim c10948c · nvim 0.12.5). LSP·gitsigns·dadbod 키는 버퍼에 붙을 때만 생긴다.</p>
+  <p>키맵 출처: 이 설정으로 켠 nvim 에서 읽은 키맵과 LazyVim 소스 (2026-12-27, LazyVim 3160cd5e · nvim 0.13.0). LSP·gitsigns·dadbod 키는 버퍼에 붙을 때만 생긴다.</p>
   <p>바뀐 키가 있으면 <kbd>&lt;leader&gt;sk</kbd> 가 항상 정답이다. 문서: README.md · SETUP.md · REFACTOR.md</p>
-  <button type="button" id="reset">체크 전부 지우기</button>
+  <button type="button" id="reset">체크와 연습 기록 전부 지우기</button>
 </footer>
 </main>
 </div>
@@ -648,5 +907,156 @@
     progress();
   });
   progress();
+})();
+
+// 키 연습. 답은 nvim 표기를 그대로 쓴다: SPC = 스페이스, C-x = Ctrl+x, M-x = Alt+x
+(function () {
+  var KEY = "nvim-guide-drill", MASTER = 3;
+  var GROUPS = { core: "자주 쓰는 키", java: "Spring", tsx: "React", rust: "Rust", all: "전체" };
+  var CARDS = [
+    ["core", "정의로 가기", "g d", "go definition"],
+    ["core", "갔던 곳에서 돌아오기", "C-o", "out"],
+    ["core", "쓰는 곳 모두 보기", "g r", "go references"],
+    ["core", "아웃라인 켜고 끄기", "SPC c s", "code symbols"],
+    ["core", "이 파일의 메서드 이름을 쳐서 가기", "SPC s s", "search symbols"],
+    ["core", "클래스 이름으로 프로젝트 전체에서 찾기", "SPC s S", "대문자 = 더 넓게"],
+    ["core", "파일 찾기: 프로젝트 루트 기준", "SPC SPC|SPC f f", "스페이스 두 번"],
+    ["core", "파일 찾기: nvim 을 연 위치 기준", "SPC f F", "대문자 = 연 위치"],
+    ["core", "내용 찾기: 프로젝트 루트 기준", "SPC /|SPC s g", "/ 를 프로젝트로 넓힌 것"],
+    ["core", "내용 찾기: nvim 을 연 위치 기준", "SPC s G", "대문자 = 연 위치"],
+    ["core", "커서 아래 단어를 전체에서 찾기", "SPC s w", "search word"],
+    ["core", "이름 바꾸기 (쓰는 곳까지)", "SPC c r", "code rename"],
+    ["core", "프로젝트 전체에서 글자 바꾸기", "SPC s r", "search replace"],
+    ["core", "커서가 있는 단어 바꾸기", "c i w", "change inner word"],
+    ["core", "줄을 아래로 옮기기", "M-j", "Alt + j"],
+    ["core", "줄을 위로 옮기기", "M-k", "Alt + k"],
+    ["core", "다음 에러로 가기", "] e", "] = 다음, e = error"],
+    ["core", "이 줄의 에러 전문 보기", "SPC c d", "code diagnostics"],
+    ["core", "버퍼만 닫기", "SPC b d", "buffer delete"],
+    ["java", "import 추가, 자동 수정 제안", "SPC c a", "code action"],
+    ["java", "생성자, toString 만들기 메뉴", "SPC c A", "대문자 A = 소스 전체에 대한 액션"],
+    ["java", "import 정리", "SPC c o", "code organize"],
+    ["java", "식을 변수로 빼기", "SPC c x v", "extract variable"],
+    ["java", "식을 상수로 빼기", "SPC c x c", "extract constant"],
+    ["java", "인터페이스에서 구현으로", "g I", "go Implementation"],
+    ["java", "변수의 타입으로 가기", "g y", "go type"],
+    ["java", "이 메서드를 부르는 곳", "g a i", "calls incoming"],
+    ["java", "설명 보기", "K", "hover"],
+    ["java", "다음 메서드로", "] f", "] = 다음, f = function"],
+    ["java", "커서가 있는 테스트 실행", "SPC t r", "test run"],
+    ["java", "이 클래스의 테스트 전부", "SPC t t", "test"],
+    ["java", "중단점 찍기", "SPC d b", "debug breakpoint"],
+    ["java", "디버그 시작, 계속", "SPC d c", "debug continue"],
+    ["java", "디버그: 다음 줄로 (안으로 들어가지 않고)", "SPC d O", "Over"],
+    ["tsx", "빠진 import 한꺼번에 추가", "SPC c M", "Missing imports"],
+    ["tsx", "타입 파일이 아닌 진짜 소스로", "g D", "대문자 D"],
+    ["tsx", "이 파일을 import 하는 곳", "g R", "file References"],
+    ["tsx", "파일 이름 바꾸고 import 도 고치기", "SPC c R", "Rename file"],
+    ["tsx", "태그 안 내용 바꾸기", "c i t", "change inner tag"],
+    ["rust", "묶어서 보여주는 코드 액션", "SPC c R", "Rust 에서만"],
+    ["rust", "디버그할 대상 고르기", "SPC d r", "debug rust"],
+    ["rust", "추론된 타입 보이기 / 숨기기", "SPC u h", "ui hint"]
+  ].map(function (c) {
+    return { id: c[0] + ":" + c[2], g: c[0], q: c[1], a: c[2].split("|").map(function (x) { return x.split(" "); }), why: c[3] };
+  });
+  var $ = function (id) { return document.getElementById(id); };
+  var pad = $("drill-pad"), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+  var group = GROUPS[saved.group] ? saved.group : "core", streak = saved.streak || {};
+  var card = null, typed = [], hinted = 0, clean = true, locked = false, timer = 0;
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ group: group, streak: streak })); } catch (e) {} }
+  function pool() { return CARDS.filter(function (c) { return group === "all" || c.g === group; }); }
+  function label(k) { return k === "SPC" ? "Space" : k.replace(/^C-/, "Ctrl+").replace(/^M-/, "Alt+"); }
+  // 지금까지 친 것과 맞는 답. 없으면 첫 번째 답
+  function answer() {
+    return card.a.filter(function (a) { return typed.every(function (k, i) { return a[i] === k; }); })[0] || card.a[0];
+  }
+  function msg(text, cls) { $("drill-msg").textContent = text; $("drill-msg").className = "drill-msg " + (cls || ""); }
+
+  function draw(done) {
+    var a = answer(), box = $("drill-keys");
+    $("drill-q").textContent = card.q;
+    box.textContent = "";
+    a.forEach(function (k, i) {
+      var el = document.createElement("kbd"), shown = i < typed.length || i < hinted;
+      el.textContent = shown ? label(k) : "?";
+      el.className = i < typed.length ? "ok" : shown ? "hint" : "blank";
+      box.appendChild(el);
+    });
+    var p = pool(), n = p.filter(function (c) { return (streak[c.id] || 0) >= MASTER; }).length;
+    $("drill-score").textContent = "외운 키 " + n + "/" + p.length;
+    var all = CARDS.filter(function (c) { return (streak[c.id] || 0) >= MASTER; }).length;
+    $("drill-nav").textContent = all + "/" + CARDS.length;
+    $("drill-nav").classList.toggle("done", all === CARDS.length);
+  }
+  function next() {
+    clearTimeout(timer);
+    // 덜 외운 것일수록 자주. 방금 나온 것은 뺀다
+    var bag = [];
+    pool().forEach(function (c) {
+      if (card && c.id === card.id) return;
+      for (var i = Math.max(1, 5 - 2 * Math.min(streak[c.id] || 0, 2)); i > 0; i--) bag.push(c);
+    });
+    card = bag[Math.floor(Math.random() * bag.length)];
+    typed = []; hinted = 0; clean = true; locked = false;
+    msg(document.activeElement === pad ? "키를 누르세요" : "여기를 누르고 키를 치세요");
+    draw();
+  }
+  // 한글 입력 상태에서도 되게 글자는 자판 위치(code)로 읽는다
+  function read(e) {
+    var k = e.key;
+    if (e.code === "Space") k = "SPC";
+    else if (/^Key[A-Z]$/.test(e.code)) k = e.shiftKey ? e.code.slice(3) : e.code.slice(3).toLowerCase();
+    else if (e.code === "BracketRight" && !e.shiftKey) k = "]";
+    else if (e.code === "BracketLeft" && !e.shiftKey) k = "[";
+    else if (e.code === "Slash" && !e.shiftKey) k = "/";
+    return (e.ctrlKey ? "C-" : "") + (e.altKey ? "M-" : "") + k;
+  }
+  pad.addEventListener("keydown", function (e) {
+    if (e.key === "Tab" || e.metaKey || /^(Shift|Control|Alt|AltGraph|Meta|CapsLock|HangulMode|HanjaMode|F\d+)$/.test(e.key)) return;
+    e.preventDefault();
+    if (e.repeat || locked) return;
+    if (e.key === "Escape") { typed = []; msg("처음부터"); draw(); return; }
+    var k = read(e), fits = card.a.some(function (a) {
+      return a[typed.length] === k && typed.every(function (t, i) { return a[i] === t; });
+    });
+    if (!fits) {
+      clean = false; streak[card.id] = 0; save(); typed = [];
+      msg(label(k) + " 는 아니에요. 처음부터 다시", "bad"); draw(); return;
+    }
+    typed.push(k);
+    if (typed.length === answer().length) {
+      if (clean) streak[card.id] = (streak[card.id] || 0) + 1;
+      save(); locked = true; draw();
+      msg("맞아요. " + card.why, "good");
+      timer = setTimeout(next, 1100);
+    } else { msg(""); draw(); }
+  });
+  pad.addEventListener("focus", function () { if (!typed.length && !locked) msg("키를 누르세요"); });
+  pad.addEventListener("click", function () { pad.focus(); });
+  $("drill-hint").addEventListener("click", function () {
+    if (locked) return;
+    clean = false; hinted = Math.min(Math.max(hinted, typed.length) + 1, answer().length);
+    msg(card.why); draw(); pad.focus();
+  });
+  $("drill-skip").addEventListener("click", function () {
+    if (locked) { next(); pad.focus(); return; }
+    streak[card.id] = 0; save(); hinted = answer().length; locked = true;
+    msg(card.why); draw(); pad.focus();
+    timer = setTimeout(next, 2200);
+  });
+  Object.keys(GROUPS).forEach(function (g) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = GROUPS[g]; b.setAttribute("aria-pressed", g === group);
+    b.addEventListener("click", function () {
+      group = g; save();
+      Array.prototype.forEach.call($("drill-groups").children, function (x) { x.setAttribute("aria-pressed", x === b); });
+      next(); pad.focus();
+    });
+    $("drill-groups").appendChild(b);
+  });
+  $("reset").addEventListener("click", function () { streak = {}; save(); next(); });
+  next();
 })();
 </script>
