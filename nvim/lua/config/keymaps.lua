@@ -73,3 +73,32 @@ end
 -- LazyVim 기본 <leader>wm · <leader>uZ 와 같은 동작이다.
 -- nvim 기본 <C-w>f (커서 아래 파일을 새 분할로 열기)는 덮어쓴다. 필요하면 <C-w><C-f> 는 그대로 남아 있다
 Snacks.toggle.zoom():map("<C-w>f")
+
+-- 지금 창과 그 버퍼를 같이 닫는다. Zed 의 ctrl-w q 처럼 닫은 파일이 위 버퍼 줄에 남지 않는다.
+-- - 같은 버퍼가 다른 창에도 있으면 창만 닫는다
+-- - 파일 창이 하나뿐이면 버퍼만 닫고 창은 둔다 (nvim 을 끝내지 않는다. 끝내기는 <leader>qq)
+-- - 저장 안 한 버퍼면 Snacks.bufdelete 가 묻고, 취소하면 창도 그대로 둔다
+-- 버퍼는 두고 창만 닫기는 <leader>wd · <C-w>c, 창은 두고 버퍼만 닫기는 <leader>bd (LazyVim 기본)
+keymap.set("n", "<C-w>q", function()
+  local win = vim.api.nvim_get_current_win()
+  local buf = vim.api.nvim_get_current_buf()
+  -- 탐색기, 터미널, 도움말, 떠 있는 창은 nvim 기본대로 창만 닫는다
+  if vim.bo[buf].buftype ~= "" or vim.api.nvim_win_get_config(win).relative ~= "" then
+    vim.cmd("quit")
+    return
+  end
+  if #vim.fn.win_findbuf(buf) > 1 then
+    vim.api.nvim_win_close(win, false)
+    return
+  end
+
+  local file_wins = vim.tbl_filter(function(w)
+    return vim.api.nvim_win_get_config(w).relative == "" and vim.bo[vim.api.nvim_win_get_buf(w)].buftype == ""
+  end, vim.api.nvim_tabpage_list_wins(0))
+
+  Snacks.bufdelete(buf)
+  local closed = not (vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted)
+  if closed and #file_wins > 1 and vim.api.nvim_win_is_valid(win) then
+    vim.api.nvim_win_close(win, false)
+  end
+end, { desc = "Close Window and Buffer" })

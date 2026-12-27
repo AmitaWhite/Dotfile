@@ -93,3 +93,24 @@ vim.api.nvim_create_autocmd({ "FocusGained", "VimResume" }, {
     end
   end,
 })
+
+-- Gradle, Maven 빌드 파일을 저장하면 jdtls 가 의존성을 다시 읽게 한다 (손으로 하면 :JdtUpdateConfig).
+--
+-- 리눅스 nvim 은 파일 변경 알림(workspace/didChangeWatchedFiles)을 꺼 두어 jdtls 가 build.gradle 이 바뀐 걸 모른다.
+-- nvim 을 다시 켜도 그대로일 수 있다. jdtls 는 빌드 파일이 자기 저장 파일보다 새것일 때만 다시 읽는데,
+-- 끌 때 그 저장 파일을 옛 의존성 그대로 새로 쓴다.
+vim.api.nvim_create_autocmd("BufWritePost", {
+  group = vim.api.nvim_create_augroup("my_jdtls_build_file", { clear = true }),
+  pattern = { "*.gradle", "*.gradle.kts", "gradle.properties", "libs.versions.toml", "pom.xml" },
+  desc = "빌드 파일을 저장하면 jdtls 의존성 갱신",
+  callback = function(ev)
+    local file = vim.api.nvim_buf_get_name(ev.buf)
+    for _, client in ipairs(vim.lsp.get_clients({ name = "jdtls" })) do
+      if client.root_dir and vim.fs.relpath(client.root_dir, file) then
+        client:notify("java/projectConfigurationsUpdate", { identifiers = { { uri = vim.uri_from_fname(file) } } })
+        -- jdtls 진행 알림은 noice 에서 숨기므로 시작했다는 것만 알린다
+        vim.notify("빌드 파일이 바뀌어 의존성을 다시 읽는다", vim.log.levels.INFO, { title = "jdtls" })
+      end
+    end
+  end,
+})

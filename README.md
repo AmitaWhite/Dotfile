@@ -95,12 +95,13 @@ lua/util/jslint.lua       JS/TS 프로젝트가 eslint 를 쓰는지 biome 을 �
 
 ### 개인 키맵
 
-| 키                 | 모드         | 동작                                                                        |
-| ------------------ | ------------ | --------------------------------------------------------------------------- |
-| `jk`               | i            | ESC                                                                         |
-| `<leader>fh`       | n            | 오른쪽 세로 터미널 (snacks.terminal)                                        |
-| `<C-\>`            | n, t         | 플로팅 터미널 열기/닫기 (터미널 안에서도)                                   |
-| `]p` / `[p` / `gp` | n (PDF 버퍼) | PDF 다음 / 이전 / 번호로 이동 (`autocmds.lua`, snacks에는 페이지 키가 없음) |
+| 키                 | 모드         | 동작                                                                            |
+| ------------------ | ------------ | ------------------------------------------------------------------------------- |
+| `jk`               | i            | ESC                                                                             |
+| `<leader>fh`       | n            | 오른쪽 세로 터미널 (snacks.terminal)                                            |
+| `<C-\>`            | n, t         | 플로팅 터미널 열기/닫기 (터미널 안에서도)                                       |
+| `<C-w>q`           | n            | 창과 버퍼를 같이 닫기 (Zed 와 같게). 창만은 `<leader>wd`, 버퍼만은 `<leader>bd` |
+| `]p` / `[p` / `gp` | n (PDF 버퍼) | PDF 다음 / 이전 / 번호로 이동 (`autocmds.lua`, snacks에는 페이지 키가 없음)     |
 
 나머지는 LazyVim 기본값이다. 자주 쓰는 것:
 
@@ -135,7 +136,7 @@ lua/util/jslint.lua       JS/TS 프로젝트가 eslint 를 쓰는지 biome 을 �
 | JS/TS     | vtsls + eslint 또는 biome    | 프로젝트에 eslint 설정이 있으면 eslint와 prettier, 없으면 biome이 검사와 포맷을 맡는다. biome.json이 없어도 biome 기본 규칙으로 돌고, 이때 들여쓰기만 prettier와 같은 공백 2칸으로 맞춘다. 린터가 붙은 버퍼에서는 vtsls의 "안 쓰는 변수, import" 진단을 버린다 (같은 경고가 두 번 뜨던 것) |
 | HTML, JSP | html + emmet_language_server | JSP에서도 HTML 태그 완성과 Emmet. emmet은 html, jsp에만 켬 (React, CSS에는 안 켬)                                                                                                                                                                                                          |
 
-Java(jdtls, lombok 포함)는 extras 기본값 그대로다.
+Java(jdtls, lombok 포함)는 extras 기본값 그대로다. `build.gradle`이나 `pom.xml`을 저장하면 jdtls가 의존성을 다시 읽게 하는 것만 `autocmds.lua`에 더했다(밖에서 고쳤으면 `:JdtUpdateConfig`).
 mason이 자동으로 까는 것은 `stylua`, `shellcheck`, `shfmt`, `lemminx`. rust-analyzer는 rustup 컴포넌트로 깐다(mason에서는 안 깐다).
 
 ### 알아둘 것
